@@ -1,0 +1,1969 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fynlo — Sistema de Contabilidad Empresarial</title>
+<meta name="description" content="Fynlo es un sistema de contabilidad empresarial online. Gestiona ingresos, gastos, nómina, IVA, inventario, activos fijos y genera tu balance general. Gratis, sin instalación.">
+<meta name="keywords" content="fynlo, fynlofin, contabilidad empresarial, sistema contable, ERP gratis, IVA, balance general, nómina, inventario, activos fijos">
+<meta name="author" content="Fynlo">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://fynlofin.netlify.app">
+<!-- Open Graph (para redes sociales) -->
+<meta property="og:title" content="Fynlo — Contabilidad Empresarial">
+<meta property="og:description" content="Sistema de contabilidad online: ingresos, gastos, nómina, IVA, inventario y balance general. Gratis y sin instalación.">
+<meta property="og:url" content="https://fynlofin.netlify.app">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_CL">
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Fynlo — Contabilidad Empresarial">
+<meta name="twitter:description" content="Sistema de contabilidad online gratis. Gestiona tu empresa desde el navegador.">
+<meta name="google-site-verification" content="8P9RWi7H-tGlFnKtlM3yjdY2HJkYx3_wphLQcI73TOo" />
+<style>
+:root{
+  --bg:#f0fbfd;
+  --bg2:#ffffff;
+  --bg3:#e8f7fb;
+  --border:#b2e4ef;
+  --cyan:#0891b2;
+  --cyan-light:#e0f7fa;
+  --amber:#d97706;
+  --green:#059669;
+  --red:#dc2626;
+  --purple:#7c3aed;
+  --text:#0f172a;
+  --muted:#64748b;
+  --sub:#334155;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;display:flex;min-height:100vh}
+
+/* ── sidebar ── */
+#sidebar{width:215px;min-height:100vh;background:#ffffff;border-right:1.5px solid var(--border);display:flex;flex-direction:column;flex-shrink:0;box-shadow:2px 0 8px rgba(8,145,178,.06)}
+.logo{padding:18px 16px;border-bottom:1.5px solid var(--border);display:flex;align-items:center;gap:10px;background:#e0f7fa}
+.logo-icon{width:30px;height:30px;border-radius:8px;background:linear-gradient(135deg,#06b6d4,#0e7490);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:14px;flex-shrink:0;box-shadow:0 2px 6px rgba(8,145,178,.35)}
+.logo-text p:first-child{font-size:15px;font-weight:700;color:#0e4f6e}
+.logo-text p:last-child{font-size:11px;color:var(--muted)}
+nav{flex:1;padding:8px 0}
+.nav-btn{width:100%;background:none;border:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:9px 14px;font-size:13px;color:var(--muted);text-align:left;border-right:3px solid transparent;transition:all .15s;font-family:inherit}
+.nav-btn:hover{background:#f0fbfd;color:var(--cyan)}
+.nav-btn.active{background:#e0f7fa;color:#0e4f6e;border-right-color:var(--cyan);font-weight:600}
+.nav-icon{font-size:14px;width:18px;text-align:center}
+.sidebar-foot{padding:10px;border-top:1.5px solid var(--border);background:#f8feff}
+.btn-export{width:100%;padding:9px;border-radius:8px;background:rgba(5,150,105,.08);border:1px solid rgba(5,150,105,.25);color:var(--green);cursor:pointer;font-size:12px;font-weight:500;margin-bottom:6px;font-family:inherit;transition:background .15s}
+.btn-export:hover{background:rgba(5,150,105,.15)}
+.fx-note{font-size:10px;color:#94a3b8;text-align:center}
+
+/* ── main ── */
+#main{flex:1;overflow-y:auto}
+.page{padding:26px;max-width:1400px}
+h2.page-title{font-size:22px;font-weight:700;color:#0e4f6e;margin-bottom:3px}
+p.page-sub{font-size:13px;color:var(--muted);margin-bottom:20px}
+
+/* ── stat cards ── */
+.stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;margin-bottom:20px}
+.stat-card{background:#fff;border:1px solid var(--border);border-radius:10px;padding:16px;border-left-width:3px;box-shadow:0 1px 4px rgba(8,145,178,.07)}
+.stat-label{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px}
+.stat-value{font-size:19px;font-weight:700;font-family:monospace}
+.stat-sub{font-size:11px;color:var(--muted);margin-top:3px}
+
+/* ── cards / tables ── */
+.card{background:#fff;border:1px solid var(--border);border-radius:10px;overflow:hidden;margin-bottom:16px;box-shadow:0 1px 4px rgba(8,145,178,.06)}
+.card-head{padding:12px 16px;border-bottom:1px solid var(--border);font-size:13px;font-weight:600;background:#f0fbfd;color:#0e4f6e}
+table{width:100%;border-collapse:collapse}
+th{text-align:left;padding:9px 14px;font-size:11px;color:var(--muted);font-weight:600;border-bottom:1.5px solid var(--border);white-space:nowrap;background:#f8feff;text-transform:uppercase;letter-spacing:.04em}
+td{padding:9px 14px;font-size:13px;border-bottom:1px solid #e8f7fb;vertical-align:middle;color:var(--sub)}
+tr:hover td{background:#f0fbfd}
+tfoot td{border-top:1.5px solid var(--border);border-bottom:none;font-weight:600;background:#e8f7fb;color:#0e4f6e}
+.mn{font-family:monospace}
+
+/* ── badges ── */
+.badge{display:inline-block;padding:2px 9px;border-radius:999px;font-size:11px;font-weight:600;font-family:monospace}
+.b-green{background:rgba(5,150,105,.1);color:#059669;border:1px solid rgba(5,150,105,.3)}
+.b-amber{background:rgba(217,119,6,.1);color:#d97706;border:1px solid rgba(217,119,6,.3)}
+.b-red{background:rgba(220,38,38,.1);color:#dc2626;border:1px solid rgba(220,38,38,.3)}
+
+/* ── buttons ── */
+.btn{border:none;border-radius:7px;cursor:pointer;font-size:13px;font-weight:500;padding:8px 16px;transition:all .15s;font-family:inherit}
+.btn-primary{background:linear-gradient(135deg,#06b6d4,#0e7490);color:#fff;box-shadow:0 2px 6px rgba(8,145,178,.25)}
+.btn-primary:hover{filter:brightness(1.08);box-shadow:0 3px 10px rgba(8,145,178,.35)}
+.btn-ghost{background:#fff;color:var(--sub);border:1px solid var(--border)}
+.btn-ghost:hover{border-color:var(--cyan);color:var(--cyan);background:#f0fbfd}
+.btn-del{background:rgba(220,38,38,.07);color:#dc2626;border:1px solid rgba(220,38,38,.2);padding:5px 10px;font-size:12px}
+.btn-del:hover{background:rgba(220,38,38,.14)}
+.btn-sm{padding:4px 10px;font-size:12px}
+.btn-row{display:flex;gap:6px;align-items:center}
+.page-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:20px}
+
+/* ── modal ── */
+.modal-overlay{position:fixed;inset:0;background:rgba(15,23,42,.45);display:flex;align-items:center;justify-content:center;z-index:1000;backdrop-filter:blur(4px)}
+.modal-box{background:#fff;border:1.5px solid var(--border);border-radius:14px;padding:26px;width:520px;max-height:85vh;overflow-y:auto;box-shadow:0 8px 32px rgba(8,145,178,.15)}
+.modal-title{font-size:17px;font-weight:700;color:#0e4f6e;margin-bottom:18px;display:flex;justify-content:space-between;align-items:center}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.form-field{margin-bottom:0}
+.form-field label{display:block;font-size:11px;color:var(--muted);margin-bottom:4px;font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+.form-field input,.form-field select{width:100%;background:#f8feff;border:1.5px solid var(--border);color:var(--text);border-radius:7px;padding:8px 11px;font-size:13px;outline:none;transition:border-color .15s}
+.form-field input:focus,.form-field select:focus{border-color:var(--cyan);background:#fff;box-shadow:0 0 0 3px rgba(8,145,178,.08)}
+.modal-foot{display:flex;justify-content:flex-end;gap:10px;margin-top:18px}
+
+/* ── charts ── */
+svg text{font-family:monospace;font-size:10px;fill:var(--muted)}
+
+/* ── IVA ── */
+.iva-row{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #e8f7fb;font-size:13px}
+.iva-row.total{border-bottom:none;border-top:2px solid var(--border);margin-top:4px;padding-top:10px;font-weight:700;font-size:14px}
+
+/* ── scrollbar ── */
+::-webkit-scrollbar{width:5px;height:5px}
+::-webkit-scrollbar-track{background:#f0fbfd}
+::-webkit-scrollbar-thumb{background:var(--border);border-radius:3px}
+
+/* ── progress bar ── */
+.prog-bar{height:10px;background:#e8f7fb;border-radius:5px;overflow:hidden;margin-bottom:6px}
+.prog-fill{height:100%;border-radius:5px;background:linear-gradient(90deg,#06b6d4,#0e7490);transition:width .4s}
+
+/* ── ESF balance rows ── */
+.bal-row{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid #e8f7fb;font-size:13px;color:var(--sub)}
+.bal-row.bold{font-weight:700;color:#0e4f6e}
+.bal-row.line{border-top:2px solid var(--border);border-bottom:none;margin-top:2px;padding-top:8px}
+.indent{padding-left:16px}
+/* ── topbar ── */
+#topbar{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 20px;background:#fff;border-bottom:1.5px solid var(--border);position:sticky;top:0;z-index:100;box-shadow:0 1px 4px rgba(8,145,178,.07)}
+#topbar .save-info{font-size:11px;color:var(--muted)}
+#topbar .save-info span{color:#059669;font-weight:600}
+.topbar-left{display:flex;align-items:center;gap:8px;font-size:13px}
+.account-chip{display:flex;align-items:center;gap:6px;background:#e0f7fa;border:1px solid var(--border);border-radius:20px;padding:4px 12px;font-size:12px;font-weight:600;color:#0e4f6e}
+.btn-save{background:linear-gradient(135deg,#059669,#047857);color:#fff;border:none;border-radius:7px;padding:7px 16px;cursor:pointer;font-size:13px;font-weight:600;font-family:inherit;display:flex;align-items:center;gap:6px;box-shadow:0 2px 6px rgba(5,150,105,.25);transition:filter .15s}
+.btn-save:hover{filter:brightness(1.08)}
+.btn-login{background:linear-gradient(135deg,#0891b2,#0e7490);color:#fff;border:none;border-radius:7px;padding:7px 14px;cursor:pointer;font-size:13px;font-weight:600;font-family:inherit;display:flex;align-items:center;gap:6px;transition:filter .15s}
+.btn-login:hover{filter:brightness(1.08)}
+/* ── account modal ── */
+.acc-modal{position:fixed;inset:0;background:rgba(15,23,42,.5);display:flex;align-items:center;justify-content:center;z-index:2000;backdrop-filter:blur(6px)}
+.acc-box{background:#fff;border-radius:18px;padding:36px 32px;width:420px;box-shadow:0 12px 40px rgba(8,145,178,.2);text-align:center;border:1.5px solid var(--border)}
+.acc-logo{width:48px;height:48px;border-radius:12px;background:linear-gradient(135deg,#06b6d4,#0e7490);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:22px;margin:0 auto 12px;box-shadow:0 4px 12px rgba(8,145,178,.3)}
+.acc-box h2{font-size:20px;font-weight:700;color:#0e4f6e;margin-bottom:4px}
+.acc-box p.subtitle{font-size:13px;color:var(--muted);margin-bottom:22px}
+.acc-box .form-field{text-align:left;margin-bottom:12px}
+.acc-box .form-field label{font-size:11px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;display:block;margin-bottom:4px}
+.acc-box input{width:100%;background:#f8feff;border:1.5px solid var(--border);color:#0f172a;border-radius:8px;padding:10px 12px;font-size:14px;outline:none;transition:border-color .15s;font-family:inherit}
+.acc-box input:focus{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(8,145,178,.1)}
+.acc-divider{display:flex;align-items:center;gap:10px;margin:16px 0;color:#cbd5e1;font-size:12px}
+.acc-divider::before,.acc-divider::after{content:'';flex:1;height:1px;background:#e2e8f0}
+.acc-skip{font-size:12px;color:var(--muted);margin-top:14px;line-height:1.5}
+.acc-skip a{color:var(--cyan);cursor:pointer;font-weight:500;text-decoration:underline}
+</style>
+</head>
+<body>
+
+<div id="sidebar">
+  <div class="logo">
+    <div class="logo-icon">C</div>
+    <div class="logo-text">
+      <p>Fynlo</p>
+      <p>Contabilidad</p>
+    </div>
+  </div>
+  <nav id="nav"></nav>
+  <div class="sidebar-foot">
+    <button class="btn-export" onclick="exportCSV()">⬇ Cierre de Cuentas Excel</button>
+    <button class="btn-export" onclick="limpiarDatos()" style="background:rgba(220,38,38,.07);border-color:rgba(220,38,38,.2);color:#dc2626;margin-top:6px">🗑 Limpiar período</button>
+    <div style="margin-top:8px;font-size:11px;color:#0891b2;line-height:1.5;text-align:center;padding:0 4px">
+      📤 Cada vez que alguien abre este archivo, comienza vacío y listo para usar.
+    </div>
+    <div class="fx-note" style="margin-top:5px">1 USD = 950 CLP · 1 MXN = 55.2 CLP</div>
+  </div>
+</div>
+
+<div style="flex:1;display:flex;flex-direction:column;overflow:hidden;min-height:100vh">
+  <div id="topbar">
+    <div class="save-info" id="save-status">Los datos solo existen mientras esta ventana está abierta</div>
+    <button class="btn-save" onclick="guardarDatos()">💾 Guardar mis datos</button>
+  </div>
+  <div id="main" style="flex:1;overflow-y:auto"></div>
+</div>
+
+<div id="modal-root"></div>
+
+<script>
+// ─── constants ────────────────────────────────────────────────────────────────
+const FX = {CLP:1, MXN:55.2, USD:950};
+const toCLP = (n,c) => n * (FX[c]||1);
+const $ = id => document.getElementById(id);
+const fmtN = n => '$ ' + Math.round(n||0).toLocaleString('es-CL');
+const fmtD = d => { if(!d) return '—'; const dt=new Date(d+'T12:00:00'); return dt.toLocaleDateString('es-CL',{day:'2-digit',month:'short',year:'numeric'}); };
+const esc = s => String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+
+// ─── datos vacíos (cada empresa ingresa los suyos) ────────────────────────────
+const SEED = {
+  ingresos:[], gastos:[], empleados:[], comisiones:[], cxc:[], cxp:[]
+};
+
+// ─── state ── SAVE_POINT_START ───────────────────────────────────────────────
+const ESF_DEFAULTS = { capSoc:0, reservas:0, dLP:0 };
+const KEYS = ['ingresos','gastos','empleados','comisiones','cxc','cxp','inv_entradas','inv_salidas','ppe'];
+const S = {
+  ingresos:[], gastos:[], empleados:[], comisiones:[], cxc:[], cxp:[],
+  inv_entradas:[], inv_salidas:[], ppe:[],
+  esfConfig: {...ESF_DEFAULTS},
+  cierres: [],
+  cuenta: null,
+};
+// ── SAVE_POINT_END ────────────────────────────────────────────────────────────
+
+let currentPage = 'dashboard';
+let isLoggedIn  = false; // se vuelve true tras login o al saltarse la cuenta
+
+function save() {}
+function nextId(arr) { return arr.length ? Math.max(...arr.map(x=>x.id))+1 : 1; }
+
+// ─── hash contraseña ──────────────────────────────────────────────────────────
+function hashPass(p) {
+  let h = 5381;
+  for (let i = 0; i < p.length; i++) h = ((h << 5) + h) ^ p.charCodeAt(i);
+  return (h >>> 0).toString(36);
+}
+
+// ─── base de datos de cuentas en localStorage ─────────────────────────────────
+const ACCOUNTS_KEY = 'fynlo_v1_accounts';
+
+function getAccounts() {
+  try { return JSON.parse(localStorage.getItem(ACCOUNTS_KEY) || '{}'); } catch(e) { return {}; }
+}
+function saveAccount(empresa, passHash, data) {
+  const accounts = getAccounts();
+  accounts[empresa.toLowerCase()] = { empresa, passHash, data };
+  try { localStorage.setItem(ACCOUNTS_KEY, JSON.stringify(accounts)); return true; }
+  catch(e) { return false; }
+}
+function loadAccount(empresa, pass) {
+  const accounts = getAccounts();
+  const entry = accounts[empresa.toLowerCase()];
+  if (!entry) return { error: 'notfound' };
+  if (hashPass(pass) !== entry.passHash) return { error: 'wrongpass' };
+  return { ok: true, entry };
+}
+function applyAccountData(entry) {
+  const d = entry.data || {};
+  KEYS.forEach(k => { if (d[k]) S[k] = d[k]; });
+  if (d.esfConfig) S.esfConfig = d.esfConfig;
+  if (d.cierres)   S.cierres   = d.cierres;
+  S.cuenta = { empresa: entry.empresa, passHash: entry.passHash };
+}
+
+// ─── modales de cuenta ────────────────────────────────────────────────────────
+function showAccountModal() {
+  const root = $('modal-root');
+  root.innerHTML = `
+  <div class="acc-modal" id="acc-overlay">
+    <div class="acc-box">
+      <div class="acc-logo">F</div>
+      <h2>Crear cuenta empresa</h2>
+      <p class="subtitle">Protege tus datos con usuario y contraseña</p>
+
+      <div class="form-field">
+        <label>Nombre de empresa</label>
+        <input id="acc-empresa" type="text" placeholder="Ej: Distribuidora Torres SpA" autocomplete="off"/>
+      </div>
+      <div class="form-field">
+        <label>Contraseña</label>
+        <input id="acc-pass" type="password" placeholder="Mínimo 4 caracteres" autocomplete="new-password"/>
+      </div>
+      <div class="form-field">
+        <label>Confirmar contraseña</label>
+        <input id="acc-pass2" type="password" placeholder="Repite la contraseña" autocomplete="new-password"/>
+      </div>
+
+      <button class="btn btn-primary" style="width:100%;padding:11px;font-size:14px;margin-top:6px"
+        onclick="crearCuenta()">Crear cuenta</button>
+
+      <div class="acc-divider">o</div>
+
+      <p class="acc-skip">
+        No te preocupes si no quieres crear cuenta, igual podrás guardar los datos de tu empresa.<br/>
+        <a onclick="saltarCuenta()">Continuar sin cuenta →</a>
+      </p>
+    </div>
+  </div>`;
+  // Enter en inputs
+  ['acc-empresa','acc-pass','acc-pass2'].forEach(id => {
+    const el = $(id); if (el) el.addEventListener('keydown', e => { if (e.key==='Enter') crearCuenta(); });
+  });
+}
+
+function showLoginModal() {
+  const root = $('modal-root');
+  // Siempre muestra empresa + contraseña — funciona desde cualquier archivo limpio
+  root.innerHTML = `
+  <div class="acc-modal">
+    <div class="acc-box" style="position:relative">
+      <button onclick="cerrarLoginModal()" style="position:absolute;top:14px;right:16px;background:none;border:none;font-size:24px;cursor:pointer;color:#94a3b8;line-height:1;font-weight:300" title="Cerrar">×</button>
+      <div class="acc-logo">F</div>
+      <h2>Entrar a tu cuenta</h2>
+      <p class="subtitle">Escribe los datos con los que creaste tu cuenta</p>
+
+      <div class="form-field" style="text-align:left;margin-top:6px">
+        <label>Nombre de empresa</label>
+        <input id="login-empresa" type="text" placeholder="Ej: Distribuidora Torres SpA"
+          value="${S.cuenta ? esc(S.cuenta.empresa) : ''}" autocomplete="organization"/>
+      </div>
+      <div class="form-field" style="text-align:left">
+        <label>Contraseña</label>
+        <input id="login-pass" type="password" placeholder="Tu contraseña" autocomplete="current-password"/>
+      </div>
+      <div id="login-err" style="color:#dc2626;font-size:12px;margin-bottom:8px;display:none;text-align:left;padding:6px 10px;background:#fef2f2;border-radius:6px;border:1px solid #fecaca"></div>
+
+      <button class="btn btn-primary" style="width:100%;padding:11px;font-size:14px;margin-top:4px"
+        onclick="loginCuenta()">Entrar</button>
+    </div>
+  </div>`;
+  const first = S.cuenta ? $('login-pass') : $('login-empresa');
+  if (first) {
+    first.addEventListener('keydown', e => { if (e.key==='Enter') loginCuenta(); });
+    $('login-pass').addEventListener('keydown', e => { if (e.key==='Enter') loginCuenta(); });
+    setTimeout(() => first.focus(), 100);
+  }
+}
+
+function crearCuenta() {
+  const empresa = ($('acc-empresa').value || '').trim();
+  const pass    = $('acc-pass').value  || '';
+  const pass2   = $('acc-pass2').value || '';
+  if (!empresa) { alert('Escribe el nombre de tu empresa'); return; }
+  if (pass.length < 4) { alert('La contraseña debe tener al menos 4 caracteres'); return; }
+  if (pass !== pass2)  { alert('Las contraseñas no coinciden'); return; }
+
+  // Verificar si ya existe esa cuenta
+  const existing = getAccounts()[empresa.toLowerCase()];
+  if (existing) {
+    alert('Ya existe una cuenta con ese nombre de empresa.\nUsa "Entrar a tu cuenta" para acceder.');
+    return;
+  }
+
+  const passHash = hashPass(pass);
+  S.cuenta = { empresa, passHash };
+  isLoggedIn = true;
+
+  // Guardar cuenta vacía en localStorage
+  saveAccount(empresa, passHash, {
+    ingresos:[], gastos:[], empleados:[], comisiones:[], cxc:[], cxp:[],
+    esfConfig:{...ESF_DEFAULTS}, cierres:[]
+  });
+
+  $('modal-root').innerHTML = '';
+  renderTopbar();
+  render();
+}
+
+function saltarCuenta() {
+  isLoggedIn = true;
+  $('modal-root').innerHTML = '';
+  renderTopbar();
+  render();
+}
+
+function loginCuenta() {
+  const empresa = (($('login-empresa') || {}).value || '').trim();
+  const pass    = ($('login-pass').value || '');
+  const err     = $('login-err');
+
+  function showErr(msg) {
+    if (err) { err.textContent = msg; err.style.display = 'block'; }
+    const el = $('login-pass'); if (el) { el.value = ''; el.focus(); }
+  }
+
+  if (!empresa) { showErr('Escribe el nombre de tu empresa'); return; }
+  if (!pass)    { showErr('Escribe tu contraseña'); return; }
+
+  const result = loadAccount(empresa, pass);
+
+  if (result.error === 'notfound') {
+    showErr('Cuenta no encontrada. Verifica el nombre de empresa o crea una cuenta nueva.');
+    return;
+  }
+  if (result.error === 'wrongpass') {
+    showErr('Contraseña incorrecta. Inténtalo de nuevo.');
+    return;
+  }
+
+  // Login exitoso — cargar datos de la cuenta
+  applyAccountData(result.entry);
+  isLoggedIn = true;
+  $('modal-root').innerHTML = '';
+  renderTopbar();
+  render();
+}
+
+function cerrarLoginModal() {
+  // Cierra el modal de login sin iniciar sesión
+  $('modal-root').innerHTML = '';
+}
+
+function cerrarSesion() {
+  if (!confirm('¿Cerrar sesión?')) return;
+  isLoggedIn = false;
+  renderTopbar();
+}
+
+// ─── topbar dinámico ──────────────────────────────────────────────────────────
+function renderTopbar() {
+  const tb = $('topbar');
+  if (!tb) return;
+
+  // Lado izquierdo: chip de empresa cuando está logueado
+  const left = S.cuenta && isLoggedIn
+    ? `<div class="topbar-left">
+        <div class="account-chip">✓ ${esc(S.cuenta.empresa)}</div>
+        <button class="btn btn-ghost btn-sm" onclick="cerrarSesion()">Cerrar sesión</button>
+       </div>`
+    : `<div class="topbar-left"></div>`;
+
+  // Botón CREAR CUENTA — siempre visible (abre modal crear)
+  const btnCrear = `<button class="btn-login"
+    style="background:linear-gradient(135deg,#7c3aed,#5b21b6)"
+    onclick="showAccountModal()">👤 Crear cuenta</button>`;
+
+  // Botón ENTRAR A TU CUENTA — siempre llama a showLoginModal() (nunca a crear cuenta)
+  const btnEntrar = S.cuenta && isLoggedIn
+    ? '' // ya logueado, ocultar
+    : `<button class="btn-login" onclick="showLoginModal()">🔑 Entrar a tu cuenta</button>`;
+
+  tb.innerHTML = `
+    ${left}
+    <div style="display:flex;align-items:center;gap:8px">
+      <div class="save-info" id="save-status">Los datos solo existen mientras esta ventana está abierta</div>
+      ${btnCrear}
+      ${btnEntrar}
+      <button class="btn-save" onclick="guardarDatos()">💾 Guardar mis datos</button>
+    </div>`;
+}
+
+// ─── helpers ──────────────────────────────────────────────────────────────────
+function badge(estado) {
+  const s = (estado||'').toLowerCase();
+  const cls = s==='cobrado'||s==='pagado' ? 'b-green' : s==='vencido' ? 'b-red' : 'b-amber';
+  return `<span class="badge ${cls}">${esc(estado)}</span>`;
+}
+
+function semaforo(venc, estado) {
+  if (!venc) return '';
+  if (estado==='cobrado'||estado==='pagado') return '<span style="color:var(--green)">● Pagado</span>';
+  const d = Math.ceil((new Date(venc+'T12:00:00') - new Date()) / 86400000);
+  if (d < 0)  return `<span style="color:var(--red)">● Vencido ${Math.abs(d)}d</span>`;
+  if (d <= 7) return `<span style="color:var(--amber)">● Vence en ${d}d</span>`;
+  return `<span style="color:var(--green)">● ${d}d restantes</span>`;
+}
+
+function statCard(label, value, color, sub) {
+  return `<div class="stat-card" style="border-left-color:${color}22">
+    <div class="stat-label">${label}</div>
+    <div class="stat-value" style="color:${color}">${value}</div>
+    ${sub ? `<div class="stat-sub">${sub}</div>` : ''}
+  </div>`;
+}
+
+// ─── SVG charts ───────────────────────────────────────────────────────────────
+function barChart(data, w, h) {
+  // data = [{label, v1, v2}] — v1=ingresos cyan, v2=gastos amber
+  const pad = {t:10, r:10, b:28, l:56};
+  const cw = w - pad.l - pad.r;
+  const ch = h - pad.t - pad.b;
+  const maxV = Math.max(...data.flatMap(d=>[d.v1,d.v2]), 1);
+  const bw = (cw / data.length) * 0.35;
+  const gap = (cw / data.length) * 0.08;
+  const step = cw / data.length;
+
+  let bars = '', xLabels = '', yLines = '';
+  // y grid lines
+  for (let i=0; i<=4; i++) {
+    const y = pad.t + ch * (i/4);
+    const val = maxV * (1 - i/4);
+    yLines += `<line x1="${pad.l}" y1="${y.toFixed(1)}" x2="${w-pad.r}" y2="${y.toFixed(1)}" stroke="#1e2a4a" stroke-dasharray="3,3"/>`;
+    yLines += `<text x="${pad.l-4}" y="${(y+3).toFixed(1)}" text-anchor="end">${(val/1e6).toFixed(1)}M</text>`;
+  }
+
+  data.forEach((d,i) => {
+    const cx = pad.l + step * i + step/2;
+    const h1 = (d.v1/maxV) * ch;
+    const h2 = (d.v2/maxV) * ch;
+    bars += `<rect x="${(cx-bw-gap/2).toFixed(1)}" y="${(pad.t+ch-h1).toFixed(1)}" width="${bw.toFixed(1)}" height="${h1.toFixed(1)}" rx="3" fill="#22d3ee" opacity=".85"/>`;
+    bars += `<rect x="${(cx+gap/2).toFixed(1)}" y="${(pad.t+ch-h2).toFixed(1)}" width="${bw.toFixed(1)}" height="${h2.toFixed(1)}" rx="3" fill="#fbbf24" opacity=".85"/>`;
+    xLabels += `<text x="${cx.toFixed(1)}" y="${h-6}" text-anchor="middle">${esc(d.label)}</text>`;
+  });
+
+  return `<svg width="100%" viewBox="0 0 ${w} ${h}" xmlns="http://www.w3.org/2000/svg">
+    ${yLines}${bars}${xLabels}
+    <rect x="${w-90}" y="${pad.t}" width="10" height="10" rx="2" fill="#22d3ee" opacity=".85"/>
+    <text x="${w-76}" y="${pad.t+8}">Ingresos</text>
+    <rect x="${w-90}" y="${pad.t+14}" width="10" height="10" rx="2" fill="#fbbf24" opacity=".85"/>
+    <text x="${w-76}" y="${pad.t+22}">Gastos</text>
+  </svg>`;
+}
+
+function areaChart(data, w, h) {
+  // data = [{label, v}]
+  const pad = {t:10, r:10, b:28, l:56};
+  const cw = w - pad.l - pad.r;
+  const ch = h - pad.t - pad.b;
+  const maxV = Math.max(...data.map(d=>Math.abs(d.v)), 1);
+  const n = data.length;
+
+  let pts = [], yLines = '';
+  data.forEach((d,i) => {
+    const x = pad.l + (i/(n-1))*cw;
+    const y = pad.t + ch * (1 - d.v/maxV);
+    pts.push({x, y});
+  });
+
+  for (let i=0; i<=4; i++) {
+    const y = pad.t + ch*(i/4);
+    const val = maxV*(1-i/4);
+    yLines += `<line x1="${pad.l}" y1="${y.toFixed(1)}" x2="${w-pad.r}" y2="${y.toFixed(1)}" stroke="#1e2a4a" stroke-dasharray="3,3"/>`;
+    yLines += `<text x="${pad.l-4}" y="${(y+3).toFixed(1)}" text-anchor="end">${(val/1e6).toFixed(1)}M</text>`;
+  }
+
+  const pLine = pts.map((p,i)=>`${i?'L':'M'}${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ');
+  const pArea = pLine + ` L${pts[pts.length-1].x.toFixed(1)},${(pad.t+ch).toFixed(1)} L${pts[0].x.toFixed(1)},${(pad.t+ch).toFixed(1)} Z`;
+  const xLabels = pts.map((p,i)=>`<text x="${p.x.toFixed(1)}" y="${h-6}" text-anchor="middle">${esc(data[i].label)}</text>`).join('');
+
+  return `<svg width="100%" viewBox="0 0 ${w} ${h}" xmlns="http://www.w3.org/2000/svg">
+    <defs><linearGradient id="ag" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#22d3ee" stop-opacity=".3"/>
+      <stop offset="100%" stop-color="#22d3ee" stop-opacity="0"/>
+    </linearGradient></defs>
+    ${yLines}
+    <path d="${pArea}" fill="url(#ag)"/>
+    <path d="${pLine}" fill="none" stroke="#22d3ee" stroke-width="2"/>
+    ${pts.map(p=>`<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="3" fill="#22d3ee"/>`).join('')}
+    ${xLabels}
+  </svg>`;
+}
+
+function donutChart(data, size) {
+  // data = [{label, value, color}]
+  const cx = size/2, cy = size/2, r = size*0.38, ri = size*0.22;
+  const total = data.reduce((s,d)=>s+d.value,0)||1;
+  let angle = -Math.PI/2;
+  let slices = '';
+  data.forEach(d => {
+    const sweep = (d.value/total)*2*Math.PI;
+    const x1 = cx + r*Math.cos(angle), y1 = cy + r*Math.sin(angle);
+    const x2 = cx + r*Math.cos(angle+sweep), y2 = cy + r*Math.sin(angle+sweep);
+    const xi1 = cx + ri*Math.cos(angle), yi1 = cy + ri*Math.sin(angle);
+    const xi2 = cx + ri*Math.cos(angle+sweep), yi2 = cy + ri*Math.sin(angle+sweep);
+    const lg = sweep > Math.PI ? 1 : 0;
+    slices += `<path d="M${xi1.toFixed(1)},${yi1.toFixed(1)} L${x1.toFixed(1)},${y1.toFixed(1)} A${r},${r} 0 ${lg},1 ${x2.toFixed(1)},${y2.toFixed(1)} L${xi2.toFixed(1)},${yi2.toFixed(1)} A${ri},${ri} 0 ${lg},0 ${xi1.toFixed(1)},${yi1.toFixed(1)} Z" fill="${d.color}" opacity=".9"/>`;
+    angle += sweep;
+  });
+  return `<svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" xmlns="http://www.w3.org/2000/svg">${slices}</svg>`;
+}
+
+// ─── pages ────────────────────────────────────────────────────────────────────
+function pageDashboard() {
+  const ing  = S.ingresos.reduce((s,r)=>s+toCLP(r.monto,r.moneda),0);
+  const gas  = S.gastos.reduce((s,r)=>s+toCLP(r.monto,r.moneda),0);
+  const nom  = S.empleados.reduce((s,e)=>s+(e.salario-e.imss-e.isr),0);
+  const com  = S.comisiones.reduce((s,c)=>s+c.monto,0);
+  const uNeta = ing - gas - nom - com;
+
+  const bData = ['Ene','Feb','Mar','Abr','May'].map((l,i)=>({
+    label:l,
+    v1: i<4 ? Math.round(ing*(0.62+i*.09)) : Math.round(ing),
+    v2: i<4 ? Math.round(gas*(0.68+i*.08)) : Math.round(gas),
+  }));
+
+  const cats = ['Servicios TI','Consultoría','Licencias','Capacitación'];
+  const COLORS = ['#22d3ee','#06b6d4','#fbbf24','#a78bfa'];
+  const pieData = cats.map((c,i)=>({
+    label:c,
+    value:S.ingresos.filter(r=>r.categoria===c).reduce((s,r)=>s+toCLP(r.monto,r.moneda),0),
+    color:COLORS[i]
+  })).filter(d=>d.value>0);
+
+  const hoy = new Date();
+  const alertas = S.cxc.filter(f=>{
+    if(f.estado==='cobrado') return false;
+    return (new Date(f.vencimiento+'T12:00:00')-hoy)/86400000 <= 7;
+  });
+
+  return `<div class="page">
+    <h2 class="page-title">Dashboard</h2>
+    <p class="page-sub">Resumen financiero — Mayo 2026</p>
+
+    <div class="stat-grid">
+      ${statCard('Ingresos Mes',   fmtN(ing),   '#22d3ee')}
+      ${statCard('Gastos Mes',     fmtN(gas),   '#fbbf24')}
+      ${statCard('Utilidad Neta',  fmtN(uNeta), uNeta>=0?'#10b981':'#ef4444')}
+      ${statCard('CxC Pendiente',  fmtN(S.cxc.filter(f=>f.estado==='pendiente').reduce((s,f)=>s+f.monto,0)), '#a78bfa')}
+    </div>
+
+    ${alertas.length ? `<div class="card" style="border-left:2px solid #fbbf2466;margin-bottom:16px">
+      <div class="card-head" style="color:var(--amber)">⚠ Vencimientos próximos (≤7 días)</div>
+      <div style="padding:6px 16px">
+        ${alertas.map(f=>`<div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid var(--border);font-size:12px">
+          <span>${esc(f.cliente)} — ${esc(f.folio)}</span>
+          <span class="mn" style="color:var(--amber)">${fmtN(f.monto)} · vence ${fmtD(f.vencimiento)}</span>
+        </div>`).join('')}
+      </div>
+    </div>` : ''}
+
+    <div style="display:grid;grid-template-columns:2fr 1fr;gap:16px;margin-bottom:16px">
+      <div class="card">
+        <div class="card-head">Ingresos vs Gastos — últimos 5 meses</div>
+        <div style="padding:12px">${barChart(bData, 520, 200)}</div>
+      </div>
+      <div class="card">
+        <div class="card-head">Distribución Ingresos</div>
+        <div style="padding:12px;display:flex;flex-direction:column;align-items:center;gap:10px">
+          ${donutChart(pieData, 140)}
+          <div style="width:100%">
+            ${pieData.map((d,i)=>`<div style="display:flex;justify-content:space-between;font-size:11px;margin-bottom:4px">
+              <span style="display:flex;align-items:center;gap:5px;color:var(--sub)">
+                <span style="width:8px;height:8px;border-radius:50%;background:${d.color};display:inline-block"></span>${esc(d.label)}
+              </span>
+              <span class="mn" style="color:var(--text)">${fmtN(d.value)}</span>
+            </div>`).join('')}
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="stat-grid">
+      ${statCard('Cobrado',         fmtN(S.ingresos.filter(r=>r.estado==='cobrado').reduce((s,r)=>s+toCLP(r.monto,r.moneda),0)), '#10b981')}
+      ${statCard('Ing. Pendiente',  fmtN(S.ingresos.filter(r=>r.estado==='pendiente').reduce((s,r)=>s+toCLP(r.monto,r.moneda),0)), '#fbbf24')}
+      ${statCard('Nómina Neta',     fmtN(nom), '#a78bfa')}
+      ${statCard('Util. Bruta',     fmtN(ing-gas), (ing-gas)>=0?'#22d3ee':'#ef4444')}
+    </div>
+  </div>`;
+}
+
+function pageIngresos() {
+  const tot = S.ingresos.reduce((s,r)=>s+toCLP(r.monto,r.moneda),0);
+  const cob = S.ingresos.filter(r=>r.estado==='cobrado').reduce((s,r)=>s+toCLP(r.monto,r.moneda),0);
+  return `<div class="page">
+    <div class="page-header">
+      <div><h2 class="page-title">Ingresos</h2><p class="page-sub">Registro de ventas y cobros</p></div>
+      <button class="btn btn-primary" onclick="openModal('ingreso')">+ Nuevo Ingreso</button>
+    </div>
+    <div class="stat-grid">
+      ${statCard('Total Ingresos', fmtN(tot), '#22d3ee')}
+      ${statCard('Cobrado', fmtN(cob), '#10b981')}
+      ${statCard('Pendiente', fmtN(tot-cob), '#fbbf24')}
+    </div>
+    <div class="card">
+      <table>
+        <thead><tr><th>Fecha</th><th>Categoría</th><th>Cliente</th><th>Monto</th><th>CLP</th><th>IVA</th><th>Estado</th><th></th></tr></thead>
+        <tbody>
+          ${S.ingresos.map(r=>`<tr>
+            <td class="mn" style="font-size:11px;color:var(--muted)">${fmtD(r.fecha)}</td>
+            <td style="color:var(--sub)">${esc(r.categoria)}</td>
+            <td style="font-weight:500">${esc(r.cliente)}</td>
+            <td class="mn" style="color:var(--cyan)">${Number(r.monto).toLocaleString('es-CL')} ${esc(r.moneda)}</td>
+            <td class="mn" style="color:var(--sub)">${fmtN(toCLP(r.monto,r.moneda))}</td>
+            <td class="mn" style="color:var(--muted)">${r.iva}%</td>
+            <td>${badge(r.estado)}</td>
+            <td><div class="btn-row">
+              <button class="btn btn-ghost btn-sm" onclick="toggleEstado('ingresos',${r.id},'cobrado','pendiente')">${r.estado==='cobrado'?'↩':'✓ Cobrar'}</button>
+              <button class="btn btn-del" onclick="delItem('ingresos',${r.id})">✕</button>
+            </div></td>
+          </tr>`).join('')}
+        </tbody>
+      </table>
+    </div>
+  </div>`;
+}
+
+function pageGastos() {
+  const tot = S.gastos.reduce((s,r)=>s+toCLP(r.monto,r.moneda),0);
+  const tipos = ['Costo Directo','Gasto Operativo','Gasto Administrativo'];
+  return `<div class="page">
+    <div class="page-header">
+      <div><h2 class="page-title">Costos y Gastos</h2><p class="page-sub">Registro de egresos</p></div>
+      <button class="btn btn-primary" onclick="openModal('gasto')">+ Nuevo Egreso</button>
+    </div>
+    <div class="stat-grid">
+      ${statCard('Total Egresos', fmtN(tot), '#fbbf24')}
+      ${tipos.map(t=>statCard(t, fmtN(S.gastos.filter(r=>r.tipo===t).reduce((s,r)=>s+toCLP(r.monto,r.moneda),0)), '#a78bfa')).join('')}
+    </div>
+    <div class="card">
+      <table>
+        <thead><tr><th>Fecha</th><th>Tipo</th><th>Proveedor</th><th>Monto</th><th>CLP</th><th>IVA</th><th>Comprobante</th><th>Estado</th><th></th></tr></thead>
+        <tbody>
+          ${S.gastos.map(r=>`<tr>
+            <td class="mn" style="font-size:11px;color:var(--muted)">${fmtD(r.fecha)}</td>
+            <td style="font-size:12px;color:var(--sub)">${esc(r.tipo)}</td>
+            <td style="font-weight:500">${esc(r.proveedor)}</td>
+            <td class="mn" style="color:var(--amber)">${Number(r.monto).toLocaleString('es-CL')} ${esc(r.moneda)}</td>
+            <td class="mn" style="color:var(--sub)">${fmtN(toCLP(r.monto,r.moneda))}</td>
+            <td class="mn" style="color:var(--muted)">${r.iva}%</td>
+            <td class="mn" style="font-size:11px;color:var(--muted)">${esc(r.comprobante||'—')}</td>
+            <td>${badge(r.estado)}</td>
+            <td><button class="btn btn-del" onclick="delItem('gastos',${r.id})">✕</button></td>
+          </tr>`).join('')}
+        </tbody>
+      </table>
+    </div>
+  </div>`;
+}
+
+function pageNomina() {
+  const neto = e => e.salario - e.imss - e.isr;
+  const totB = S.empleados.reduce((s,e)=>s+e.salario,0);
+  const totN = S.empleados.reduce((s,e)=>s+neto(e),0);
+  const totD = S.empleados.reduce((s,e)=>s+e.imss+e.isr,0);
+  return `<div class="page">
+    <div class="page-header">
+      <div><h2 class="page-title">Nómina / Sueldos</h2><p class="page-sub">Empleados y liquidaciones</p></div>
+      <button class="btn btn-primary" onclick="openModal('empleado')">+ Nuevo Empleado</button>
+    </div>
+    <div class="stat-grid">
+      ${statCard('Bruto Total', fmtN(totB), '#22d3ee')}
+      ${statCard('Deducciones', fmtN(totD), '#fbbf24')}
+      ${statCard('Neto a Pagar', fmtN(totN), '#10b981')}
+    </div>
+    <div class="card">
+      <table>
+        <thead><tr><th>Empleado</th><th>Cargo</th><th>Bruto</th><th>IMSS/Seg</th><th>ISR/Ret.</th><th>Neto</th><th>Período</th><th>Estado</th><th></th></tr></thead>
+        <tbody>
+          ${S.empleados.map(e=>`<tr>
+            <td style="font-weight:500">${esc(e.nombre)}</td>
+            <td style="color:var(--muted);font-size:12px">${esc(e.cargo)}</td>
+            <td class="mn" style="color:var(--sub)">${fmtN(e.salario)}</td>
+            <td class="mn" style="color:var(--amber)">-${fmtN(e.imss)}</td>
+            <td class="mn" style="color:var(--amber)">-${fmtN(e.isr)}</td>
+            <td class="mn" style="color:var(--cyan);font-weight:700">${fmtN(neto(e))}</td>
+            <td style="font-size:12px;color:var(--muted)">${esc(e.periodo)}</td>
+            <td>${badge(e.estado)}</td>
+            <td><button class="btn btn-del" onclick="delItem('empleados',${e.id})">✕</button></td>
+          </tr>`).join('')}
+        </tbody>
+        <tfoot><tr>
+          <td colspan="2" style="color:var(--muted);font-size:12px">TOTALES</td>
+          <td class="mn" style="color:var(--sub)">${fmtN(totB)}</td>
+          <td class="mn" style="color:var(--amber)">-${fmtN(S.empleados.reduce((s,e)=>s+e.imss,0))}</td>
+          <td class="mn" style="color:var(--amber)">-${fmtN(S.empleados.reduce((s,e)=>s+e.isr,0))}</td>
+          <td class="mn" style="color:var(--cyan)">${fmtN(totN)}</td>
+          <td colspan="3"></td>
+        </tr></tfoot>
+      </table>
+    </div>
+  </div>`;
+}
+
+function pageSueldos() {
+  const neto = e => e.salario - e.imss - e.isr;
+  const pend = S.empleados.filter(e=>e.estado==='pendiente');
+  const pag  = S.empleados.filter(e=>e.estado==='pagado');
+  return `<div class="page">
+    <h2 class="page-title">Sueldos por Pagar</h2>
+    <p class="page-sub">Panel de pagos de nómina</p>
+    <div class="stat-grid">
+      ${statCard('Pendientes', pend.length+' empleados', '#fbbf24', fmtN(pend.reduce((s,e)=>s+neto(e),0)))}
+      ${statCard('Pagados', pag.length+' empleados', '#10b981', fmtN(pag.reduce((s,e)=>s+neto(e),0)))}
+      ${statCard('Total Nómina', fmtN(S.empleados.reduce((s,e)=>s+neto(e),0)), '#22d3ee')}
+    </div>
+    ${pend.length ? `<div class="card" style="margin-bottom:16px">
+      <div class="card-head" style="color:var(--amber)">Pendientes de Pago</div>
+      <div style="padding:12px;display:flex;flex-direction:column;gap:8px">
+        ${pend.map(e=>`<div style="display:flex;align-items:center;justify-content:space-between;padding:12px;border-radius:8px;background:rgba(251,191,36,.05);border:1px solid rgba(251,191,36,.15)">
+          <div>
+            <div style="font-weight:500;color:var(--text)">${esc(e.nombre)}</div>
+            <div style="font-size:12px;color:var(--muted)">${esc(e.cargo)} · ${esc(e.periodo)}</div>
+          </div>
+          <div style="text-align:right;margin-right:16px">
+            <div class="mn" style="color:var(--amber);font-weight:700">${fmtN(neto(e))}</div>
+            <div class="mn" style="font-size:11px;color:#64748b">Bruto: ${fmtN(e.salario)}</div>
+          </div>
+          <div style="display:flex;gap:8px;align-items:center">
+            <button class="btn btn-primary" onclick="toggleEstado('empleados',${e.id},'pagado','pendiente')">✓ Marcar Pagado</button>
+            <button class="btn btn-del" onclick="delItem('empleados',${e.id})">✕</button>
+          </div>
+        </div>`).join('')}
+      </div>
+    </div>` : ''}
+    <div class="card">
+      <div class="card-head" style="color:var(--green)">Pagados</div>
+      <div style="padding:12px;display:flex;flex-direction:column;gap:8px">
+        ${pag.map(e=>`<div style="display:flex;align-items:center;justify-content:space-between;padding:12px;border-radius:8px;background:rgba(16,185,129,.04);border:1px solid rgba(16,185,129,.15)">
+          <div>
+            <div style="font-weight:500;color:var(--sub)">${esc(e.nombre)}</div>
+            <div style="font-size:12px;color:#64748b">${esc(e.cargo)} · ${esc(e.periodo)}</div>
+          </div>
+          <div style="text-align:right;margin-right:16px">
+            <div class="mn" style="color:var(--green);font-weight:700">${fmtN(neto(e))}</div>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px">
+            ${badge('pagado')}
+            <button class="btn btn-ghost btn-sm" onclick="toggleEstado('empleados',${e.id},'pendiente','pagado')">↩ Revertir</button>
+            <button class="btn btn-del" onclick="delItem('empleados',${e.id})">✕</button>
+          </div>
+        </div>`).join('')}
+      </div>
+    </div>
+  </div>`;
+}
+
+function pageComisiones() {
+  const tot = S.comisiones.reduce((s,c)=>s+c.monto,0);
+  const pend = S.comisiones.filter(c=>c.estado==='pendiente').reduce((s,c)=>s+c.monto,0);
+  const pag  = S.comisiones.filter(c=>c.estado==='pagado').reduce((s,c)=>s+c.monto,0);
+  return `<div class="page">
+    <div class="page-header">
+      <div><h2 class="page-title">Comisiones y Bonos</h2><p class="page-sub">Comisiones, bonos y gratificaciones</p></div>
+      <button class="btn btn-primary" onclick="openModal('comision')">+ Nueva Comisión</button>
+    </div>
+    <div class="stat-grid">
+      ${statCard('Total Mes', fmtN(tot), '#22d3ee')}
+      ${statCard('Pendiente', fmtN(pend), '#fbbf24')}
+      ${statCard('Pagado', fmtN(pag), '#10b981')}
+    </div>
+    <div class="card">
+      <table>
+        <thead><tr><th>Empleado</th><th>Tipo</th><th>Monto</th><th>Período</th><th>Estado</th><th>Nota</th><th></th></tr></thead>
+        <tbody>
+          ${S.comisiones.map(c=>`<tr>
+            <td style="font-weight:500">${esc(c.empleado)}</td>
+            <td style="font-size:12px;color:var(--sub)">${esc(c.tipo)}</td>
+            <td class="mn" style="color:var(--cyan)">${fmtN(c.monto)}</td>
+            <td style="font-size:12px;color:var(--muted)">${esc(c.periodo)}</td>
+            <td>${badge(c.estado)}</td>
+            <td style="font-size:12px;color:var(--muted)">${esc(c.nota)}</td>
+            <td><div class="btn-row">
+              <button class="btn btn-ghost btn-sm" onclick="toggleEstado('comisiones',${c.id},'pagado','pendiente')">${c.estado==='pagado'?'↩':'✓ Pagar'}</button>
+              <button class="btn btn-del" onclick="delItem('comisiones',${c.id})">✕</button>
+            </div></td>
+          </tr>`).join('')}
+        </tbody>
+      </table>
+    </div>
+  </div>`;
+}
+
+function pageIVA() {
+  const deb = S.ingresos.reduce((s,r)=>s+toCLP(r.monto,r.moneda)*(r.iva/100),0);
+  const cre = S.gastos.reduce((s,r)=>s+toCLP(r.monto,r.moneda)*(r.iva/100),0);
+  const sal = deb - cre;
+  const pct = Math.min(100, (deb/(deb+cre||1))*100).toFixed(1);
+  return `<div class="page">
+    <h2 class="page-title">IVA — Declaración Mensual</h2>
+    <p class="page-sub">Débito fiscal, crédito fiscal y saldo</p>
+    <div class="stat-grid">
+      ${statCard('IVA Débito (ventas)', fmtN(deb), '#22d3ee', 'Recargado a clientes')}
+      ${statCard('IVA Crédito (compras)', fmtN(cre), '#fbbf24', 'Soportado en compras')}
+      ${statCard(sal>=0?'IVA por Pagar':'Remanente a Favor', fmtN(Math.abs(sal)), sal>=0?'#ef4444':'#10b981', sal>=0?'Obligación mes':'Crédito mes siguiente')}
+    </div>
+    <div class="card" style="padding:16px;margin-bottom:16px">
+      <div class="prog-bar"><div class="prog-fill" style="width:${pct}%"></div></div>
+      <div style="display:flex;justify-content:space-between;font-size:11px;font-family:monospace;color:var(--muted)">
+        <span>IVA Crédito: ${fmtN(cre)}</span><span>IVA Débito: ${fmtN(deb)}</span>
+      </div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px">
+      <div class="card">
+        <div class="card-head" style="color:var(--cyan)">IVA Débito por Venta</div>
+        <table>
+          <thead><tr><th>Cliente</th><th>Base</th><th>Tasa</th><th>IVA</th></tr></thead>
+          <tbody>
+            ${S.ingresos.map(r=>`<tr>
+              <td style="font-size:12px;color:var(--sub)">${esc(r.cliente)}</td>
+              <td class="mn" style="font-size:12px">${fmtN(toCLP(r.monto,r.moneda))}</td>
+              <td class="mn" style="font-size:12px;color:var(--muted)">${r.iva}%</td>
+              <td class="mn" style="font-size:12px;color:var(--cyan)">${fmtN(toCLP(r.monto,r.moneda)*(r.iva/100))}</td>
+            </tr>`).join('')}
+          </tbody>
+          <tfoot><tr><td colspan="3" style="color:var(--muted);font-size:12px">Total IVA Débito</td><td class="mn" style="color:var(--cyan)">${fmtN(deb)}</td></tr></tfoot>
+        </table>
+      </div>
+      <div class="card">
+        <div class="card-head" style="color:var(--amber)">IVA Crédito por Compra</div>
+        <table>
+          <thead><tr><th>Proveedor</th><th>Base</th><th>Tasa</th><th>IVA</th></tr></thead>
+          <tbody>
+            ${S.gastos.map(r=>`<tr>
+              <td style="font-size:12px;color:var(--sub)">${esc(r.proveedor)}</td>
+              <td class="mn" style="font-size:12px">${fmtN(toCLP(r.monto,r.moneda))}</td>
+              <td class="mn" style="font-size:12px;color:var(--muted)">${r.iva}%</td>
+              <td class="mn" style="font-size:12px;color:var(--amber)">${fmtN(toCLP(r.monto,r.moneda)*(r.iva/100))}</td>
+            </tr>`).join('')}
+          </tbody>
+          <tfoot><tr><td colspan="3" style="color:var(--muted);font-size:12px">Total IVA Crédito</td><td class="mn" style="color:var(--amber)">${fmtN(cre)}</td></tr></tfoot>
+        </table>
+      </div>
+    </div>
+    <div class="card" style="padding:18px">
+      <div style="font-weight:600;color:var(--sub);font-size:13px;margin-bottom:12px">Liquidación IVA — Mayo 2026</div>
+      <div class="iva-row"><span style="color:var(--muted)">IVA Débito (recargado en ventas)</span><span class="mn" style="color:var(--cyan)">${fmtN(deb)}</span></div>
+      <div class="iva-row"><span style="color:var(--muted)">(-) IVA Crédito (soportado en compras)</span><span class="mn" style="color:var(--amber)">-${fmtN(cre)}</span></div>
+      <div class="iva-row total"><span>${sal>=0?'IVA a Pagar al Fisco':'Remanente a Favor'}</span><span class="mn" style="color:${sal>=0?'#ef4444':'#10b981'}">${fmtN(Math.abs(sal))}</span></div>
+    </div>
+  </div>`;
+}
+
+function pageGenCxC() {
+  const data = S.cxc;
+  const pend = data.filter(f=>f.estado==='pendiente').reduce((s,f)=>s+f.monto,0);
+  const cob  = data.filter(f=>f.estado==='cobrado').reduce((s,f)=>s+f.monto,0);
+  return `<div class="page">
+    <div class="page-header">
+      <div><h2 class="page-title">Cuentas por Cobrar</h2><p class="page-sub">Facturas emitidas</p></div>
+      <button class="btn btn-primary" onclick="openModal('cxc')">+ Nueva Factura</button>
+    </div>
+    <div class="stat-grid">
+      ${statCard('Pendiente', fmtN(pend), '#fbbf24')}
+      ${statCard('Facturas Activas', data.filter(f=>f.estado==='pendiente').length, '#22d3ee')}
+      ${statCard('Cobrado', fmtN(cob), '#10b981')}
+    </div>
+    <div class="card"><table>
+      <thead><tr><th>Folio</th><th>Cliente</th><th>Monto</th><th>Emisión</th><th>Vencimiento</th><th>Semáforo</th><th>Estado</th><th></th></tr></thead>
+      <tbody>
+        ${data.map(f=>`<tr>
+          <td class="mn" style="font-size:11px;color:var(--muted)">${esc(f.folio)}</td>
+          <td style="font-weight:500">${esc(f.cliente)}</td>
+          <td class="mn" style="color:var(--cyan)">${fmtN(f.monto)}</td>
+          <td class="mn" style="font-size:11px;color:var(--muted)">${fmtD(f.emision)}</td>
+          <td class="mn" style="font-size:11px;color:var(--sub)">${fmtD(f.vencimiento)}</td>
+          <td style="font-size:12px;font-weight:600">${semaforo(f.vencimiento,f.estado)}</td>
+          <td>${badge(f.estado)}</td>
+          <td><div class="btn-row">
+            <button class="btn btn-ghost btn-sm" onclick="toggleEstado('cxc',${f.id},'cobrado','pendiente')">${f.estado==='cobrado'?'↩':'✓ Cobrar'}</button>
+            <button class="btn btn-del" onclick="delItem('cxc',${f.id})">✕</button>
+          </div></td>
+        </tr>`).join('')}
+      </tbody>
+    </table></div>
+  </div>`;
+}
+
+function pageGenCxP() {
+  const data = S.cxp;
+  const pend = data.filter(f=>f.estado==='pendiente').reduce((s,f)=>s+f.monto,0);
+  const pag  = data.filter(f=>f.estado==='pagado').reduce((s,f)=>s+f.monto,0);
+  return `<div class="page">
+    <div class="page-header">
+      <div><h2 class="page-title">Cuentas por Pagar</h2><p class="page-sub">Facturas de proveedores</p></div>
+      <button class="btn btn-primary" onclick="openModal('cxp')">+ Nueva Cuenta</button>
+    </div>
+    <div class="stat-grid">
+      ${statCard('Por Pagar', fmtN(pend), '#ef4444')}
+      ${statCard('Facturas Activas', data.filter(f=>f.estado==='pendiente').length, '#fbbf24')}
+      ${statCard('Pagado', fmtN(pag), '#10b981')}
+    </div>
+    <div class="card"><table>
+      <thead><tr><th>Folio</th><th>Proveedor</th><th>Monto</th><th>Emisión</th><th>Vencimiento</th><th>Semáforo</th><th>Estado</th><th></th></tr></thead>
+      <tbody>
+        ${data.map(f=>`<tr>
+          <td class="mn" style="font-size:11px;color:var(--muted)">${esc(f.folio)}</td>
+          <td style="font-weight:500">${esc(f.proveedor)}</td>
+          <td class="mn" style="color:var(--red)">${fmtN(f.monto)}</td>
+          <td class="mn" style="font-size:11px;color:var(--muted)">${fmtD(f.emision)}</td>
+          <td class="mn" style="font-size:11px;color:var(--sub)">${fmtD(f.vencimiento)}</td>
+          <td style="font-size:12px;font-weight:600">${semaforo(f.vencimiento,f.estado)}</td>
+          <td>${badge(f.estado)}</td>
+          <td><div class="btn-row">
+            <button class="btn btn-ghost btn-sm" onclick="toggleEstado('cxp',${f.id},'pagado','pendiente')">${f.estado==='pagado'?'↩':'✓ Pagar'}</button>
+            <button class="btn btn-del" onclick="delItem('cxp',${f.id})">✕</button>
+          </div></td>
+        </tr>`).join('')}
+      </tbody>
+    </table></div>
+  </div>`;
+}
+
+function pageReportes() {
+  const ing  = S.ingresos.reduce((s,r)=>s+toCLP(r.monto,r.moneda),0);
+  const cosDir = S.gastos.filter(r=>r.tipo==='Costo Directo').reduce((s,r)=>s+toCLP(r.monto,r.moneda),0);
+  const gasOp  = S.gastos.filter(r=>r.tipo==='Gasto Operativo').reduce((s,r)=>s+toCLP(r.monto,r.moneda),0);
+  const gasAdm = S.gastos.filter(r=>r.tipo==='Gasto Administrativo').reduce((s,r)=>s+toCLP(r.monto,r.moneda),0);
+  const nom  = S.empleados.reduce((s,e)=>s+(e.salario-e.imss-e.isr),0);
+  const com  = S.comisiones.reduce((s,c)=>s+c.monto,0);
+  const uB   = ing - cosDir;
+  const uOp  = uB - gasOp - gasAdm;
+  const uN   = uOp - nom - com;
+
+  const aData = ['Ene','Feb','Mar','Abr','May'].map((l,i)=>({label:l, v: i<4?Math.round(uN*(0.68+i*.09)):Math.round(uN)}));
+
+  function plRow(label, value, indent, color) {
+    const c = color || (value>=0?'var(--sub)':'#ef4444');
+    return `<div style="display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid #e8f7fb;padding-left:${indent*16}px">
+      <span style="font-size:13px;color:${c}">${label}</span>
+      <span class="mn" style="font-size:13px;color:${c}">${fmtN(value)}</span>
+    </div>`;
+  }
+
+  return `<div class="page">
+    <h2 class="page-title">Estado de Resultados</h2>
+    <p class="page-sub">P&L — Mayo 2026</p>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px">
+      <div class="card" style="padding:18px">
+        <div style="font-weight:700;font-size:14px;color:var(--text);margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid var(--border)">Estado de Resultados (P&L)</div>
+        ${plRow('(+) Ingresos Totales', ing, 0, '#22d3ee')}
+        ${plRow('(-) Costos Directos', -cosDir, 1, '#fbbf24')}
+        ${plRow('= UTILIDAD BRUTA', uB, 0, uB>=0?'#10b981':'#ef4444')}
+        ${plRow('(-) Gastos Operativos', -gasOp, 1, '#fbbf24')}
+        ${plRow('(-) Gastos Administrativos', -gasAdm, 1, '#fbbf24')}
+        ${plRow('= UTILIDAD OPERATIVA (EBIT)', uOp, 0, uOp>=0?'#10b981':'#ef4444')}
+        ${plRow('(-) Nómina Neta', -nom, 1, '#fbbf24')}
+        ${plRow('(-) Comisiones y Bonos', -com, 1, '#fbbf24')}
+        <div style="display:flex;justify-content:space-between;padding:9px 0;border-top:2px solid rgba(34,211,238,.25);margin-top:2px">
+          <span style="font-size:14px;font-weight:700;color:${uN>=0?'#10b981':'#ef4444'}">= UTILIDAD NETA</span>
+          <span class="mn" style="font-size:14px;font-weight:700;color:${uN>=0?'#10b981':'#ef4444'}">${fmtN(uN)}</span>
+        </div>
+        <div class="mn" style="font-size:11px;color:var(--muted);margin-top:6px">Margen neto: ${ing>0?((uN/ing)*100).toFixed(1):0}%</div>
+      </div>
+      <div class="card" style="padding:18px">
+        <div style="font-weight:600;font-size:13px;color:var(--sub);margin-bottom:10px">Flujo de Caja — 5 meses</div>
+        ${areaChart(aData, 420, 220)}
+      </div>
+    </div>
+    <div class="stat-grid">
+      ${statCard('Ingresos', fmtN(ing), '#22d3ee')}
+      ${statCard('Util. Bruta', fmtN(uB), uB>=0?'#10b981':'#ef4444', ing>0?((uB/ing)*100).toFixed(1)+'% margen':'')}
+      ${statCard('EBIT', fmtN(uOp), uOp>=0?'#10b981':'#ef4444', ing>0?((uOp/ing)*100).toFixed(1)+'% EBIT':'')}
+      ${statCard('Util. Neta', fmtN(uN), uN>=0?'#10b981':'#ef4444', ing>0?((uN/ing)*100).toFixed(1)+'% neto':'')}
+    </div>
+  </div>`;
+}
+
+function pageESF() {
+  const cfg = S.esfConfig;
+  // Activo circulante — calculado desde módulos
+  const efectivo  = S.ingresos.filter(r=>r.estado==='cobrado').reduce((s,r)=>s+toCLP(r.monto,r.moneda),0);
+  const cxcTot    = S.cxc.filter(f=>f.estado==='pendiente').reduce((s,f)=>s+f.monto,0);
+  const stockVal  = Object.values(getStock()).reduce((s,p)=>s+Math.max(0,p.valor),0);
+  const totActC   = efectivo + cxcTot + stockVal;
+  // Activo no corriente — calculado desde PPE
+  const ppeBruto  = S.ppe.reduce((s,a)=>s+toCLP(+a.valor_adq,a.moneda||'CLP'),0);
+  const depAcumTot= S.ppe.reduce((s,a)=>s+calcDep(a).depAcum,0);
+  const totActF   = ppeBruto - depAcumTot;
+  const totActivo = totActC + totActF;
+
+  const cxpTot  = S.cxp.filter(f=>f.estado==='pendiente').reduce((s,f)=>s+f.monto,0);
+  const nomPag  = S.empleados.filter(e=>e.estado==='pendiente').reduce((s,e)=>s+(e.salario-e.imss-e.isr),0);
+  const comPag  = S.comisiones.filter(c=>c.estado==='pendiente').reduce((s,c)=>s+c.monto,0);
+  const totPasC = cxpTot + nomPag + comPag;
+  const totPasivo = totPasC + (cfg.dLP||0);
+
+  const uN = S.ingresos.reduce((s,r)=>s+toCLP(r.monto,r.moneda),0)
+    - S.gastos.reduce((s,r)=>s+toCLP(r.monto,r.moneda),0)
+    - S.empleados.reduce((s,e)=>s+(e.salario-e.imss-e.isr),0)
+    - S.comisiones.reduce((s,c)=>s+c.monto,0);
+  const totPatrim = (cfg.capSoc||0) + (cfg.reservas||0) + uN;
+  const balanced  = Math.abs(totActivo - (totPasivo + totPatrim)) < 100;
+
+  function br(label, value, indent, color, bold, line) {
+    const c = color || (bold ? 'var(--text)' : 'var(--muted)');
+    return `<div class="bal-row${bold?' bold':''}${line?' line':''}" style="padding-left:${(indent||0)*16}px">
+      <span style="color:${c}">${label}</span>
+      <span class="mn" style="color:${c}">${fmtN(value)}</span>
+    </div>`;
+  }
+
+  return `<div class="page">
+    <div class="page-header">
+      <div><h2 class="page-title">ESF — Balance General</h2><p class="page-sub">Estado de Situación Financiera</p></div>
+      <div style="display:flex;gap:8px">
+        <button class="btn btn-ghost" onclick="openModal('esfConfig')">✎ Editar Balances</button>
+        <button class="btn btn-primary" onclick="dlESF()">⬇ Descargar ESF Excel</button>
+      </div>
+    </div>
+
+    <!-- ── Cierre de Período ─────────────────────────────────────── -->
+    <div class="card" style="padding:18px;margin-bottom:16px;border-left:2px solid rgba(168,139,250,.4)">
+      <div style="font-weight:600;font-size:14px;color:#a78bfa;margin-bottom:14px">📅 Cierre de Período</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr auto;gap:10px;align-items:end">
+        <div class="form-field">
+          <label>Nombre del período</label>
+          <input id="cierre-nombre" type="text" placeholder="Ej: Enero 2026, Q1 2026, Año 2025..."/>
+        </div>
+        <div class="form-field">
+          <label>Fecha de cierre</label>
+          <input id="cierre-fecha" type="date"/>
+        </div>
+        <button class="btn btn-primary" onclick="cerrarPeriodo()" style="height:38px">Cerrar Período</button>
+      </div>
+      ${S.cierres.length ? `
+      <div style="margin-top:14px">
+        <div style="font-size:11px;color:var(--muted);margin-bottom:8px;font-weight:500;text-transform:uppercase;letter-spacing:.05em">Historial de Cierres</div>
+        <table>
+          <thead><tr><th>Período</th><th>Fecha Cierre</th><th>Ingresos</th><th>Gastos</th><th>Utilidad Neta</th><th></th></tr></thead>
+          <tbody>
+            ${S.cierres.slice().reverse().map(c=>`<tr>
+              <td style="font-weight:500;color:#a78bfa">${esc(c.nombre)}</td>
+              <td class="mn" style="font-size:12px;color:var(--muted)">${fmtD(c.fecha)}</td>
+              <td class="mn" style="color:var(--cyan)">${fmtN(c.ingresos)}</td>
+              <td class="mn" style="color:var(--amber)">${fmtN(c.gastos)}</td>
+              <td class="mn" style="color:${c.uNeta>=0?'#10b981':'#ef4444'};font-weight:700">${fmtN(c.uNeta)}</td>
+              <td><button class="btn btn-del" onclick="delCierre(${c.id})">✕</button></td>
+            </tr>`).join('')}
+          </tbody>
+        </table>
+      </div>` : '<p style="font-size:12px;color:var(--muted);margin-top:10px">Aún no hay períodos cerrados.</p>'}
+    </div>
+
+    <!-- ── Valores del balance (automáticos + editables) ────────────── -->
+    <div class="card" style="padding:14px 18px;margin-bottom:16px;background:#f0fbfd">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+        <span style="font-size:12px;color:var(--muted);font-weight:500">RESUMEN DE VALORES (Inventario y PPE calculados automáticamente)</span>
+        <button class="btn btn-ghost btn-sm" onclick="openModal('esfConfig')">✎ Editar Capital/Pasivos</button>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:8px">
+        ${[['Inventario (módulo)',stockVal,'#22d3ee'],['PPE Bruto (módulo)',ppeBruto,'#22d3ee'],
+           ['Deprec. Acum. (módulo)',depAcumTot,'#d97706'],
+           ['Capital Social',cfg.capSoc,'#059669'],['Reservas',cfg.reservas,'#059669'],['Deuda L.P.',cfg.dLP,'#d97706']].map(([l,v,c])=>`
+          <div style="text-align:center;padding:8px;background:#fff;border-radius:6px;border:1px solid var(--border)">
+            <div style="font-size:10px;color:var(--muted);margin-bottom:3px">${l}</div>
+            <div class="mn" style="font-size:12px;font-weight:600;color:${c}">${fmtN(v)}</div>
+          </div>`).join('')}
+      </div>
+    </div>
+
+    <div class="stat-grid">
+      ${statCard('Total Activos', fmtN(totActivo), '#22d3ee')}
+      ${statCard('Total Pasivos', fmtN(totPasivo), '#fbbf24')}
+      ${statCard('Patrimonio',    fmtN(totPatrim), '#10b981')}
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px">
+      <div class="card" style="padding:18px">
+        <div style="font-weight:700;font-size:13px;color:var(--cyan);margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid rgba(34,211,238,.15)">ACTIVOS</div>
+        ${br('Activos Circulantes', totActC, 0, null, true)}
+        ${br('Efectivo y Equivalentes', efectivo, 1)}
+        ${br('Cuentas por Cobrar', cxcTot, 1)}
+        ${br('Inventario', cfg.inv||0, 1)}
+        ${br('Activos No Corrientes', totActF, 0, null, true)}
+        ${br('PPE Bruto (módulo PPE)', ppeBruto, 1)}
+        ${br('(-) Deprec. Acumulada (módulo PPE)', -depAcumTot, 1, '#d97706')}
+        ${br('TOTAL ACTIVOS', totActivo, 0, '#22d3ee', true, true)}
+      </div>
+      <div style="display:flex;flex-direction:column;gap:16px">
+        <div class="card" style="padding:18px">
+          <div style="font-weight:700;font-size:13px;color:var(--amber);margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid rgba(251,191,36,.15)">PASIVOS</div>
+          ${br('Pasivos Circulantes', totPasC, 0, null, true)}
+          ${br('Cuentas por Pagar', cxpTot, 1)}
+          ${br('Nómina por Pagar', nomPag, 1)}
+          ${br('Comisiones por Pagar', comPag, 1)}
+          ${br('Deuda Largo Plazo', cfg.dLP||0, 0, null, true)}
+          ${br('TOTAL PASIVOS', totPasivo, 0, '#fbbf24', true, true)}
+        </div>
+        <div class="card" style="padding:18px">
+          <div style="font-weight:700;font-size:13px;color:var(--green);margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid rgba(16,185,129,.15)">PATRIMONIO</div>
+          ${br('Capital Social', cfg.capSoc||0, 1)}
+          ${br('Reservas', cfg.reservas||0, 1)}
+          ${br('Utilidad del Período', uN, 1, uN>=0?'#10b981':'#ef4444')}
+          ${br('TOTAL PATRIMONIO', totPatrim, 0, '#10b981', true, true)}
+        </div>
+      </div>
+    </div>
+    <div class="card" style="padding:16px;display:flex;justify-content:space-between;align-items:center;border:1px solid rgba(34,211,238,.2)">
+      <span style="font-weight:600">TOTAL PASIVOS + PATRIMONIO</span>
+      <div style="text-align:right">
+        <div class="mn" style="font-size:20px;font-weight:700;color:var(--cyan)">${fmtN(totPasivo+totPatrim)}</div>
+        <div style="font-size:11px;color:${balanced?'#10b981':'#ef4444'};margin-top:2px">${balanced?'✓ Balance cuadrado':'⚠ Diferencia: '+fmtN(Math.abs(totActivo-totPasivo-totPatrim))}</div>
+      </div>
+    </div>
+  </div>`;
+}
+
+// ─── modals ───────────────────────────────────────────────────────────────────
+function field(label, name, type, opts) {
+  if (type === 'select') {
+    return `<div class="form-field"><label>${label}</label>
+      <select name="${name}">${opts.map(o=>typeof o==='object'?`<option value="${o.v}">${esc(o.l)}</option>`:`<option>${esc(o)}</option>`).join('')}</select></div>`;
+  }
+  return `<div class="form-field"><label>${label}</label><input type="${type||'text'}" name="${name}" placeholder="${opts||''}"/></div>`;
+}
+
+const MODALS = {
+  ingreso: () => `<div class="form-grid">
+    ${field('Fecha','fecha','date')}
+    ${field('Categoría','categoria','select',['Servicios TI','Consultoría','Licencias','Capacitación','Productos','Otros'])}
+    ${field('Cliente','cliente','text','Nombre')}
+    ${field('Monto','monto','number','0')}
+    ${field('Moneda','moneda','select',['CLP','MXN','USD'])}
+    ${field('IVA %','iva','number','19')}
+    ${field('Estado','estado','select',[{v:'pendiente',l:'Pendiente'},{v:'cobrado',l:'Cobrado'}])}
+    ${field('Nota','nota','text','')}
+  </div>`,
+  gasto: () => `<div class="form-grid">
+    ${field('Fecha','fecha','date')}
+    ${field('Tipo','tipo','select',['Costo Directo','Gasto Operativo','Gasto Administrativo'])}
+    ${field('Proveedor','proveedor','text','Nombre')}
+    ${field('Monto','monto','number','0')}
+    ${field('Moneda','moneda','select',['CLP','MXN','USD'])}
+    ${field('IVA %','iva','number','19')}
+    ${field('Comprobante','comprobante','text','F-0001')}
+    ${field('Estado','estado','select',[{v:'pendiente',l:'Pendiente'},{v:'pagado',l:'Pagado'}])}
+  </div>`,
+  empleado: () => `<div class="form-grid">
+    ${field('Nombre','nombre','text','Nombre completo')}
+    ${field('Cargo','cargo','text','Cargo / Puesto')}
+    ${field('Salario Base (CLP)','salario','number','0')}
+    ${field('IMSS / Seg Social','imss','number','0')}
+    ${field('ISR / Retención','isr','number','0')}
+    ${field('Período','periodo','text','Mayo 2026')}
+    ${field('Estado','estado','select',[{v:'pendiente',l:'Pendiente'},{v:'pagado',l:'Pagado'}])}
+  </div>`,
+  comision: () => `<div class="form-grid">
+    ${field('Empleado','empleado','text','Nombre')}
+    ${field('Tipo','tipo','select',['Comisión Ventas','Bono Desempeño','Gratificación','Otro'])}
+    ${field('Monto (CLP)','monto','number','0')}
+    ${field('Período','periodo','text','Mayo 2026')}
+    ${field('Estado','estado','select',[{v:'pendiente',l:'Pendiente'},{v:'pagado',l:'Pagado'}])}
+    ${field('Nota','nota','text','')}
+  </div>`,
+  cxc: () => `<div class="form-grid">
+    ${field('Folio','folio','text','F-2026-050')}
+    ${field('Cliente','cliente','text','Nombre')}
+    ${field('Monto (CLP)','monto','number','0')}
+    ${field('Fecha Emisión','emision','date')}
+    ${field('Vencimiento','vencimiento','date')}
+  </div>`,
+  cxp: () => `<div class="form-grid">
+    ${field('Folio','folio','text','PF-0050')}
+    ${field('Proveedor','proveedor','text','Nombre')}
+    ${field('Monto (CLP)','monto','number','0')}
+    ${field('Fecha Emisión','emision','date')}
+    ${field('Vencimiento','vencimiento','date')}
+  </div>`,
+  esfConfig: () => {
+    const c = S.esfConfig;
+    return `<div style="margin-bottom:10px;font-size:12px;color:var(--muted)">
+      Inventario y PPE se calculan automáticamente desde sus módulos. Aquí solo editas Capital Social, Reservas y Deuda LP.
+    </div>
+    <div class="form-grid">
+      <div class="form-field"><label>Capital Social (CLP)</label><input type="number" name="capSoc" value="${c.capSoc||0}"/></div>
+      <div class="form-field"><label>Reservas (CLP)</label><input type="number" name="reservas" value="${c.reservas||0}"/></div>
+      <div class="form-field"><label>Deuda Largo Plazo (CLP)</label><input type="number" name="dLP" value="${c.dLP||0}"/></div>
+    </div>`;
+  },
+
+  inv_entrada: () => `<div class="form-grid">
+    ${field('Fecha','fecha','date')}
+    ${field('Producto / Ítem','producto','text','Nombre del producto')}
+    ${field('Cantidad','cantidad','number','0')}
+    ${field('Costo Unitario','costoUnit','number','0')}
+    ${field('Moneda','moneda','select',['CLP','MXN','USD'])}
+    ${field('IVA %','iva','number','19')}
+    ${field('Proveedor','proveedor','text','Nombre proveedor')}
+    ${field('N° Documento','documento','text','F-0001')}
+  </div>`,
+
+  inv_salida: () => `<div class="form-grid">
+    ${field('Fecha','fecha','date')}
+    ${field('Producto / Ítem','producto','text','Nombre del producto')}
+    ${field('Cantidad','cantidad','number','0')}
+    ${field('Costo Unitario','costoUnit','number','0')}
+    ${field('Moneda','moneda','select',['CLP','MXN','USD'])}
+    ${field('Motivo','motivo','select',['Venta','Merma','Ajuste','Uso interno','Devolución'])}
+  </div>`,
+
+  ppe_activo: () => `<div class="form-grid">
+    ${field('Nombre del Activo','nombre','text','Ej: Maquinaria, Vehículo...')}
+    ${field('Fecha Adquisición','fecha_adq','date')}
+    ${field('Valor Adquisición','valor_adq','number','0')}
+    ${field('Moneda','moneda','select',['CLP','MXN','USD'])}
+    ${field('IVA % (en compra)','iva','number','19')}
+    ${field('Vida Útil (años)','vida_util','number','5')}
+    ${field('Valor Residual (CLP)','valor_residual','number','0')}
+    ${field('Descripción','descripcion','text','')}
+  </div>
+  <div style="margin-top:8px;padding:10px;background:#f0fbfd;border-radius:8px;font-size:12px;color:#0e4f6e;border:1px solid var(--border)">
+    La depreciación se calcula automáticamente: (Valor Adq. − Valor Residual) ÷ Vida Útil ÷ 12 por mes
+  </div>`,
+};
+
+const MODAL_TITLES = {
+  ingreso:'Nuevo Ingreso', gasto:'Nuevo Egreso', empleado:'Nuevo Empleado',
+  comision:'Nueva Comisión', cxc:'Nueva Factura CxC', cxp:'Nueva CxP',
+  esfConfig:'Editar Capital / Pasivos LP',
+  inv_entrada:'Nueva Entrada de Inventario', inv_salida:'Nueva Salida de Inventario',
+  ppe_activo:'Nuevo Activo PPE',
+};
+
+function openModal(type) {
+  const root = $('modal-root');
+  root.innerHTML = `<div class="modal-overlay" onclick="if(event.target===this)closeModal()">
+    <div class="modal-box">
+      <div class="modal-title">${MODAL_TITLES[type]}<button class="btn btn-ghost btn-sm" onclick="closeModal()" style="padding:3px 10px">×</button></div>
+      <form id="modal-form" onsubmit="return false">
+        ${MODALS[type]()}
+        <div class="modal-foot">
+          <button class="btn btn-ghost" onclick="closeModal()">Cancelar</button>
+          <button class="btn btn-primary" onclick="submitModal('${type}')">Guardar</button>
+        </div>
+      </form>
+    </div>
+  </div>`;
+}
+
+function closeModal() { $('modal-root').innerHTML = ''; }
+
+function submitModal(type) {
+  const form = $('modal-form');
+  const data = {};
+  form.querySelectorAll('input,select').forEach(el => { data[el.name] = el.value; });
+
+  if (type === 'ingreso') {
+    if (!data.fecha||!data.cliente||!data.monto) return;
+    const id = nextId(S.ingresos);
+    const iva = +data.iva||0;
+    const montoCLP = Math.round(toCLP(+data.monto, data.moneda));
+    const totalConIVA = Math.round(montoCLP * (1 + iva/100));
+    S.ingresos.push({id, fecha:data.fecha, categoria:data.categoria, cliente:data.cliente,
+      monto:+data.monto, moneda:data.moneda, iva, estado:data.estado, nota:data.nota||''});
+    // ── Auto-crear CxC si es pendiente ──────────────────────────────────────
+    if (data.estado === 'pendiente') {
+      const year = data.fecha ? data.fecha.slice(0,4) : new Date().getFullYear();
+      S.cxc.push({
+        id: nextId(S.cxc),
+        folio: `F-${year}-${String(id).padStart(3,'0')}`,
+        cliente: data.cliente,
+        monto: totalConIVA,
+        emision: data.fecha,
+        vencimiento: '',
+        estado: 'pendiente',
+        _ingresoId: id   // vínculo interno
+      });
+    }
+
+  } else if (type === 'gasto') {
+    if (!data.fecha||!data.proveedor||!data.monto) return;
+    const id = nextId(S.gastos);
+    const iva = +data.iva||0;
+    const montoCLP = Math.round(toCLP(+data.monto, data.moneda));
+    const totalConIVA = Math.round(montoCLP * (1 + iva/100));
+    S.gastos.push({id, fecha:data.fecha, tipo:data.tipo, proveedor:data.proveedor,
+      monto:+data.monto, moneda:data.moneda, iva, comprobante:data.comprobante||'', estado:data.estado});
+    // ── Auto-crear CxP si es pendiente ──────────────────────────────────────
+    if (data.estado === 'pendiente') {
+      const year = data.fecha ? data.fecha.slice(0,4) : new Date().getFullYear();
+      S.cxp.push({
+        id: nextId(S.cxp),
+        folio: data.comprobante || `PF-${year}-${String(id).padStart(3,'0')}`,
+        proveedor: data.proveedor,
+        monto: totalConIVA,
+        emision: data.fecha,
+        vencimiento: '',
+        estado: 'pendiente',
+        _gastoId: id
+      });
+    }
+
+  } else if (type === 'empleado') {
+    if (!data.nombre||!data.salario) return;
+    S.empleados.push({id:nextId(S.empleados),nombre:data.nombre,cargo:data.cargo,
+      salario:+data.salario,imss:+data.imss||0,isr:+data.isr||0,
+      periodo:data.periodo||'',estado:data.estado});
+  } else if (type === 'comision') {
+    if (!data.empleado||!data.monto) return;
+    S.comisiones.push({id:nextId(S.comisiones),empleado:data.empleado,tipo:data.tipo,
+      monto:+data.monto,periodo:data.periodo||'',estado:data.estado,nota:data.nota||''});
+  } else if (type === 'cxc') {
+    if (!data.folio||!data.cliente||!data.monto) return;
+    S.cxc.push({id:nextId(S.cxc),folio:data.folio,cliente:data.cliente,
+      monto:+data.monto,emision:data.emision,vencimiento:data.vencimiento,estado:'pendiente'});
+  } else if (type === 'cxp') {
+    if (!data.folio||!data.proveedor||!data.monto) return;
+    S.cxp.push({id:nextId(S.cxp),folio:data.folio,proveedor:data.proveedor,
+      monto:+data.monto,emision:data.emision,vencimiento:data.vencimiento,estado:'pendiente'});
+  } else if (type === 'esfConfig') {
+    S.esfConfig = {
+      inv:      +data.inv||0,
+      capSoc:   +data.capSoc||0,
+      reservas: +data.reservas||0,
+      dLP:      +data.dLP||0,
+    };
+
+  } else if (type === 'inv_entrada') {
+    if (!data.fecha||!data.producto||!data.cantidad||!data.costoUnit) return;
+    S.inv_entradas.push({
+      id:nextId(S.inv_entradas), fecha:data.fecha, producto:data.producto,
+      cantidad:+data.cantidad, costoUnit:+data.costoUnit, moneda:data.moneda||'CLP',
+      iva:+data.iva||0, proveedor:data.proveedor||'', documento:data.documento||''
+    });
+
+  } else if (type === 'inv_salida') {
+    if (!data.fecha||!data.producto||!data.cantidad) return;
+    S.inv_salidas.push({
+      id:nextId(S.inv_salidas), fecha:data.fecha, producto:data.producto,
+      cantidad:+data.cantidad, costoUnit:+data.costoUnit||0, moneda:data.moneda||'CLP',
+      motivo:data.motivo||'Venta'
+    });
+
+  } else if (type === 'ppe_activo') {
+    if (!data.nombre||!data.fecha_adq||!data.valor_adq) return;
+    S.ppe.push({
+      id:nextId(S.ppe), nombre:data.nombre, fecha_adq:data.fecha_adq,
+      valor_adq:+data.valor_adq, moneda:data.moneda||'CLP', iva:+data.iva||0,
+      vida_util:+data.vida_util||5, valor_residual:+data.valor_residual||0,
+      descripcion:data.descripcion||''
+    });
+  }
+
+  closeModal();
+  render();
+}
+
+// ─── cierre de período ────────────────────────────────────────────────────────
+function cerrarPeriodo() {
+  const nombre = ($('cierre-nombre')||{}).value || '';
+  const fecha  = ($('cierre-fecha')||{}).value  || '';
+  if (!nombre.trim()) { alert('Escribe el nombre del período (ej: Enero 2026)'); return; }
+  if (!fecha)         { alert('Selecciona la fecha de cierre'); return; }
+
+  const ingresos = S.ingresos.reduce((s,r)=>s+toCLP(r.monto,r.moneda),0);
+  const gastos   = S.gastos.reduce((s,r)=>s+toCLP(r.monto,r.moneda),0);
+  const nom      = S.empleados.reduce((s,e)=>s+(e.salario-e.imss-e.isr),0);
+  const com      = S.comisiones.reduce((s,c)=>s+c.monto,0);
+  const uNeta    = ingresos - gastos - nom - com;
+
+  S.cierres.push({ id:nextId(S.cierres), nombre:nombre.trim(), fecha, ingresos, gastos, uNeta });
+  render();
+}
+
+function delCierre(id) {
+  if (!confirm('¿Eliminar este cierre del historial?')) return;
+  S.cierres = S.cierres.filter(c=>c.id!==id);
+  render();
+}
+
+// ─── actions ──────────────────────────────────────────────────────────────────
+function toggleEstado(key, id, to, from) {
+  S[key] = S[key].map(r => r.id===id ? {...r, estado: r.estado===to ? from : to} : r);
+
+  // Sincronizar CxC cuando cambia el estado de un ingreso
+  if (key === 'ingresos') {
+    const ing = S.ingresos.find(r => r.id === id);
+    if (ing) {
+      S.cxc = S.cxc.map(f => f._ingresoId === id ? {...f, estado: ing.estado==='cobrado'?'cobrado':'pendiente'} : f);
+    }
+  }
+  // Sincronizar CxP cuando cambia el estado de un gasto
+  if (key === 'gastos') {
+    const gas = S.gastos.find(r => r.id === id);
+    if (gas) {
+      S.cxp = S.cxp.map(f => f._gastoId === id ? {...f, estado: gas.estado==='pagado'?'pagado':'pendiente'} : f);
+    }
+  }
+
+  render();
+}
+
+function delItem(key, id) {
+  if (!confirm('¿Eliminar este registro?')) return;
+  S[key] = S[key].filter(r => r.id !== id);
+  // Borrar CxC/CxP vinculada automáticamente
+  if (key === 'ingresos') { S.cxc = S.cxc.filter(f => f._ingresoId !== id); }
+  if (key === 'gastos')   { S.cxp = S.cxp.filter(f => f._gastoId   !== id); }
+  render();
+}
+
+function limpiarDatos() {
+  if (!confirm('¿Borrar TODOS los datos y comenzar desde cero?\n\nEsto no se puede deshacer.')) return;
+  KEYS.forEach(k => { S[k] = []; });
+  S.esfConfig = {...ESF_DEFAULTS};
+  S.cierres   = [];
+  currentPage = 'dashboard';
+  render();
+}
+
+// ─── CSV exports ──────────────────────────────────────────────────────────────
+function exportCSV() {
+  const fmt = n => Math.round(n||0).toLocaleString('es-CL');
+  const ing  = S.ingresos.reduce((s,r)=>s+toCLP(r.monto,r.moneda),0);
+  const gas  = S.gastos.reduce((s,r)=>s+toCLP(r.monto,r.moneda),0);
+  const nom  = S.empleados.reduce((s,e)=>s+(e.salario-e.imss-e.isr),0);
+  const com  = S.comisiones.reduce((s,c)=>s+c.monto,0);
+  const ivaD = S.ingresos.reduce((s,r)=>s+toCLP(r.monto,r.moneda)*(r.iva/100),0);
+  const ivaC = S.gastos.reduce((s,r)=>s+toCLP(r.monto,r.moneda)*(r.iva/100),0);
+  const uN   = ing-gas-nom-com;
+  let csv = '﻿';
+  csv += '"CIERRE DE CUENTAS — Fynlo";"Mayo 2026"\n\n';
+  csv += '"=== RESUMEN ==="\n';
+  csv += `"Total Ingresos CLP";"${fmt(ing)}"\n"Total Gastos CLP";"${fmt(gas)}"\n"Nómina Neta";"${fmt(nom)}"\n"Comisiones";"${fmt(com)}"\n"IVA Débito";"${fmt(ivaD)}"\n"IVA Crédito";"${fmt(ivaC)}"\n"IVA Saldo";"${fmt(ivaD-ivaC)}"\n"UTILIDAD NETA";"${fmt(uN)}"\n\n`;
+  csv += '"=== INGRESOS ==="\n"Fecha";"Categoría";"Cliente";"Monto";"Moneda";"CLP";"IVA%";"Estado"\n';
+  S.ingresos.forEach(r=>csv+=`"${r.fecha}";"${r.categoria}";"${r.cliente}";"${fmt(r.monto)}";"${r.moneda}";"${fmt(toCLP(r.monto,r.moneda))}";"${r.iva}%";"${r.estado}"\n`);
+  csv += '\n"=== GASTOS ==="\n"Fecha";"Tipo";"Proveedor";"Monto";"Moneda";"CLP";"IVA%";"Estado"\n';
+  S.gastos.forEach(r=>csv+=`"${r.fecha}";"${r.tipo}";"${r.proveedor}";"${fmt(r.monto)}";"${r.moneda}";"${fmt(toCLP(r.monto,r.moneda))}";"${r.iva}%";"${r.estado}"\n`);
+  csv += '\n"=== NÓMINA ==="\n"Empleado";"Cargo";"Bruto";"IMSS";"ISR";"Neto";"Estado"\n';
+  S.empleados.forEach(e=>csv+=`"${e.nombre}";"${e.cargo}";"${fmt(e.salario)}";"${fmt(e.imss)}";"${fmt(e.isr)}";"${fmt(e.salario-e.imss-e.isr)}";"${e.estado}"\n`);
+  csv += '\n"=== COMISIONES ==="\n"Empleado";"Tipo";"Monto";"Período";"Estado"\n';
+  S.comisiones.forEach(c=>csv+=`"${c.empleado}";"${c.tipo}";"${fmt(c.monto)}";"${c.periodo}";"${c.estado}"\n`);
+  dl(csv, 'CierreCuentas_Mayo2026.csv');
+}
+
+// ─── Guardar datos ─────────────────────────────────────────────────────────────
+function guardarDatos() {
+  // 1. Guardar en localStorage (si hay cuenta, actualiza los datos)
+  if (S.cuenta && isLoggedIn) {
+    const saved = saveAccount(S.cuenta.empresa, S.cuenta.passHash, {
+      ingresos: S.ingresos, gastos: S.gastos, empleados: S.empleados,
+      comisiones: S.comisiones, cxc: S.cxc, cxp: S.cxp,
+      esfConfig: S.esfConfig, cierres: S.cierres,
+    });
+    if (saved) {
+      const st = $('save-status');
+      const t  = new Date().toLocaleTimeString('es-CL',{hour:'2-digit',minute:'2-digit'});
+      if (st) st.innerHTML = `Guardado en tu cuenta <span>${esc(S.cuenta.empresa)}</span> · ${t}`;
+    }
+  }
+
+  // 2. Descargar archivo HTML de respaldo
+  let html = document.documentElement.outerHTML;
+
+  // Bloque de datos actual
+  const dataBlock =
+`// ─── state ── SAVE_POINT_START ───────────────────────────────────────────────
+const ESF_DEFAULTS = { inv:0, ppeBruto:0, dep:0, capSoc:0, reservas:0, dLP:0 };
+const KEYS = ['ingresos','gastos','empleados','comisiones','cxc','cxp'];
+const S = {
+  ingresos: ${JSON.stringify(S.ingresos)},
+  gastos: ${JSON.stringify(S.gastos)},
+  empleados: ${JSON.stringify(S.empleados)},
+  comisiones: ${JSON.stringify(S.comisiones)},
+  cxc: ${JSON.stringify(S.cxc)},
+  cxp: ${JSON.stringify(S.cxp)},
+  esfConfig: ${JSON.stringify(S.esfConfig)},
+  cierres: ${JSON.stringify(S.cierres)},
+  cuenta: ${JSON.stringify(S.cuenta)},
+};
+// ── SAVE_POINT_END ────────────────────────────────────────────────────────────`;
+
+  // Reemplazar bloque entre marcadores
+  html = html.replace(
+    /\/\/ ─── state ── SAVE_POINT_START ─+[\s\S]*?\/\/ ── SAVE_POINT_END ─+/,
+    dataBlock
+  );
+
+  const fecha    = new Date().toLocaleDateString('es-CL').replace(/\//g,'-');
+  const empresa  = S.cuenta ? S.cuenta.empresa.replace(/[^a-zA-Z0-9áéíóúñÁÉÍÓÚÑ ]/g,'').replace(/ +/g,'-') : 'datos';
+  const blob     = new Blob([html], {type:'text/html;charset=utf-8'});
+  const a        = document.createElement('a');
+  a.href         = URL.createObjectURL(blob);
+  a.download     = `fynlo-${empresa}-${fecha}.html`;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+
+  // Actualizar indicador
+  renderTopbar();
+  const st = $('save-status');
+  if (st) {
+    const t = new Date().toLocaleTimeString('es-CL',{hour:'2-digit',minute:'2-digit'});
+    st.innerHTML = `Guardado a las <span>${t}</span> — abre el archivo <strong>fynlo-${empresa}-${fecha}.html</strong> para continuar`;
+  }
+}
+
+function dlESF() {
+  const cfg = S.esfConfig;
+
+  // ── valores ───────────────────────────────────────────────────────────────
+  const efectivo = Math.round(S.ingresos.filter(r=>r.estado==='cobrado').reduce((s,r)=>s+toCLP(r.monto,r.moneda),0));
+  const cxcVal   = Math.round(S.cxc.filter(f=>f.estado==='pendiente').reduce((s,f)=>s+f.monto,0));
+  const invVal   = Math.round(cfg.inv||0);
+  const totActC  = efectivo + cxcVal + invVal;
+  const ppeVal   = Math.round(cfg.ppeBruto||0);
+  const depVal   = Math.round(cfg.dep||0);
+  const totActNC = ppeVal - depVal;
+  const totActivo= totActC + totActNC;
+
+  const cxpVal   = Math.round(S.cxp.filter(f=>f.estado==='pendiente').reduce((s,f)=>s+f.monto,0));
+  const nomPag   = Math.round(S.empleados.filter(e=>e.estado==='pendiente').reduce((s,e)=>s+(e.salario-e.imss-e.isr),0));
+  const comPag   = Math.round(S.comisiones.filter(c=>c.estado==='pendiente').reduce((s,c)=>s+c.monto,0));
+  const totPasC  = cxpVal + nomPag + comPag;
+  const dLP      = Math.round(cfg.dLP||0);
+  const totPasNC = dLP;
+  const totPasivo= totPasC + totPasNC;
+
+  const ingTot   = Math.round(S.ingresos.reduce((s,r)=>s+toCLP(r.monto,r.moneda),0));
+  const gasTot   = Math.round(S.gastos.reduce((s,r)=>s+toCLP(r.monto,r.moneda),0));
+  const nomTot   = Math.round(S.empleados.reduce((s,e)=>s+(e.salario-e.imss-e.isr),0));
+  const comTot   = Math.round(S.comisiones.reduce((s,c)=>s+c.monto,0));
+  const uN       = ingTot - gasTot - nomTot - comTot;
+  const capSoc   = Math.round(cfg.capSoc||0);
+  const reservas = Math.round(cfg.reservas||0);
+  const totPatrim= capSoc + reservas + uN;
+  const balanced = Math.abs(totActivo - (totPasivo + totPatrim)) < 100;
+
+  const hoy = new Date().toLocaleDateString('es-CL',{day:'2-digit',month:'long',year:'numeric'});
+
+  // ── helpers ───────────────────────────────────────────────────────────────
+  // Celda número: valor puro sin formato — Excel lo detecta como número
+  const numCell = (v, bold, bg, color) =>
+    `<td style="text-align:right;font-family:Courier New,monospace;padding:5px 10px;` +
+    `background:${bg};color:${color};font-weight:${bold?'bold':'normal'};` +
+    `border:1px solid #c7e8f0">${v}</td>`;
+
+  const lblCell = (txt, indent, bold, bg, color, colspan) =>
+    `<td ${colspan?'colspan="'+colspan+'"':''} style="padding:5px 10px 5px ${6+indent*18}px;` +
+    `font-family:Calibri,Arial,sans-serif;background:${bg};color:${color};` +
+    `font-weight:${bold?'bold':'normal'};border:1px solid #c7e8f0">${txt}</td>`;
+
+  // fila con label + número
+  const R = (label, value, indent, bold, bg, color) =>
+    `<tr>${lblCell(label,indent,bold,bg,color)}${numCell(value,bold,bg,color)}</tr>\n`;
+
+  // fila de sección (sin número)
+  const SEC = (label, bg, color) =>
+    `<tr><td colspan="2" style="padding:8px 10px;font-family:Calibri,Arial,sans-serif;` +
+    `font-size:11pt;font-weight:bold;background:${bg};color:${color};` +
+    `border:1px solid ${bg}">${label}</td></tr>\n`;
+
+  // fila vacía
+  const SP = () => `<tr><td colspan="2" style="padding:3px;background:#f8fcfd;border:none">&nbsp;</td></tr>\n`;
+
+  // colores
+  const W='#ffffff', LB='#e8f7fb', LY='#fff8ec', LG='#edfdf5', LP='#f3f0ff';
+  const DB='#0e4f6e', DA='#7c4a00', DG='#14532d', DP='#4c1d95';
+  const MB='#b2e4ef', MA='#fde68a', MG='#a7f3d0', MP='#ddd6fe';
+
+  const html =
+`<html><head><meta charset="UTF-8"><style>
+body{font-family:Calibri,Arial,sans-serif}
+table{border-collapse:collapse;width:580px}
+</style></head><body>
+<table>
+<col style="width:370px"/><col style="width:210px"/>
+
+<tr><td colspan="2" style="background:#0e4f6e;color:#ffffff;font-size:15pt;font-weight:bold;padding:14px 16px;text-align:center;border:none">ESTADO DE SITUACI&#211;N FINANCIERA</td></tr>
+<tr><td colspan="2" style="background:#1a6b8a;color:#e0f7ff;font-size:10pt;padding:6px 16px;text-align:center;border:none">Fynlo &nbsp;|&nbsp; Fecha: ${hoy}</td></tr>
+${SP()}
+
+${SEC('ACTIVO CORRIENTE', DB, '#fff')}
+${R('Efectivo y Equivalentes',         efectivo, 1, false, W,  '#1e293b')}
+${R('Cuentas por Cobrar (pendientes)', cxcVal,   1, false, LB, '#0e4f6e')}
+${R('Inventario',                      invVal,   1, false, W,  '#1e293b')}
+${R('TOTAL ACTIVO CORRIENTE',          totActC,  0, true,  MB, DB)}
+
+${SP()}
+${SEC('ACTIVO NO CORRIENTE', DB, '#fff')}
+${R('Propiedad, Planta y Equipo (bruto)', ppeVal,   1, false, W,  '#1e293b')}
+${R('(-) Depreciaci\xf3n Acumulada',      -depVal,  1, false, LB, '#0e4f6e')}
+${R('TOTAL ACTIVO NO CORRIENTE',          totActNC, 0, true,  MB, DB)}
+
+${SP()}
+${R('TOTAL ACTIVOS', totActivo, 0, true, DB, '#ffffff')}
+${SP()}
+
+${SEC('PASIVO CORRIENTE', DA, '#fff')}
+${R('Cuentas por Pagar (proveedores)', cxpVal, 1, false, W,  '#1e293b')}
+${R('N\xf3mina por Pagar',             nomPag, 1, false, LY, DA)}
+${R('Comisiones y Bonos por Pagar',    comPag, 1, false, W,  '#1e293b')}
+${R('TOTAL PASIVO CORRIENTE',          totPasC,0, true,  MA, DA)}
+
+${SP()}
+${SEC('PASIVO NO CORRIENTE', DA, '#fff')}
+${R('Deuda Largo Plazo', dLP,     1, false, W,  '#1e293b')}
+${R('TOTAL PASIVO NO CORRIENTE', totPasNC, 0, true, MA, DA)}
+
+${SP()}
+${R('TOTAL PASIVOS', totPasivo, 0, true, DA, '#ffffff')}
+${SP()}
+
+${SEC('PATRIMONIO', DG, '#fff')}
+${R('Capital Social',       capSoc,   1, false, W,  '#1e293b')}
+${R('Reservas',             reservas, 1, false, LG, DG)}
+${R('Utilidad del Per\xedodo', uN,    1, false, uN>=0?LG:'#fee2e2', uN>=0?DG:'#991b1b')}
+${R('TOTAL PATRIMONIO',     totPatrim,0, true,  MG, DG)}
+
+${SP()}
+${R('TOTAL PASIVOS + PATRIMONIO', totPasivo+totPatrim, 0, true, DB, '#ffffff')}
+<tr><td colspan="2" style="background:${balanced?'#dcfce7':'#fee2e2'};color:${balanced?DG:'#991b1b'};font-weight:bold;padding:6px 10px;text-align:center;border:1px solid #c7e8f0">
+  ${balanced?'&#10003; Balance cuadrado':'&#9888; Diferencia: '+(totActivo-totPasivo-totPatrim)+' CLP'}
+</td></tr>
+${SP()}
+
+${SEC('RESUMEN ESTADO DE RESULTADOS', '#1e3a5f', '#fff')}
+${R('(+) Ingresos Totales',       ingTot, 1, false, W,  '#1e293b')}
+${R('(-) Costos y Gastos',        gasTot, 1, false, LB, '#7c4a00')}
+${R('(-) N\xf3mina Neta',         nomTot, 1, false, W,  '#7c4a00')}
+${R('(-) Comisiones y Bonos',     comTot, 1, false, LB, '#7c4a00')}
+${R('UTILIDAD NETA DEL PER\xcdODO', uN,  0, true, uN>=0?MG:'#fecaca', uN>=0?DG:'#991b1b')}
+${SP()}
+
+<tr><td colspan="2" style="background:#f1f5f9;color:#64748b;font-size:9pt;padding:5px 10px;text-align:center;border:none">Generado con Fynlo | ${hoy}</td></tr>
+</table></body></html>`;
+
+  const blob = new Blob([html], {type:'application/vnd.ms-excel;charset=utf-8'});
+  const url  = URL.createObjectURL(blob);
+  const a    = document.createElement('a');
+  a.href     = url;
+  a.download = 'ESF_Fynlo.xls';
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+function dl(content, filename) {
+  const a = document.createElement('a');
+  a.href = 'data:text/csv;charset=utf-8,' + encodeURIComponent(content);
+  a.download = filename;
+  a.click();
+}
+
+// ─── INVENTARIO ───────────────────────────────────────────────────────────────
+function getStock() {
+  const mp = {};
+  S.inv_entradas.forEach(e => {
+    if (!mp[e.producto]) mp[e.producto] = {cant:0, valor:0};
+    mp[e.producto].cant  += +e.cantidad;
+    mp[e.producto].valor += +e.cantidad * toCLP(+e.costoUnit, e.moneda);
+  });
+  S.inv_salidas.forEach(s => {
+    if (!mp[s.producto]) mp[s.producto] = {cant:0, valor:0};
+    const costoUnit = mp[s.producto].cant > 0 ? mp[s.producto].valor / mp[s.producto].cant : 0;
+    mp[s.producto].cant  -= +s.cantidad;
+    mp[s.producto].valor -= +s.cantidad * costoUnit;
+  });
+  return mp;
+}
+
+function pageInventario() {
+  const stock = getStock();
+  const totalEntradas = S.inv_entradas.reduce((s,e)=>s+toCLP(+e.costoUnit,e.moneda)*+e.cantidad,0);
+  const totalSalidas  = S.inv_salidas.reduce((s,e)=>s+toCLP(+e.costoUnit,e.moneda)*+e.cantidad,0);
+  const valorStock    = Object.values(stock).reduce((s,p)=>s+p.valor,0);
+  const ivaEntradas   = S.inv_entradas.reduce((s,e)=>s+toCLP(+e.costoUnit,e.moneda)*+e.cantidad*(+e.iva/100),0);
+  const unidades      = Object.values(stock).reduce((s,p)=>s+(p.cant>0?p.cant:0),0);
+
+  return `<div class="page">
+    <div class="page-header">
+      <div><h2 class="page-title">Inventario</h2><p class="page-sub">Entradas, salidas y stock valorizado</p></div>
+      <div style="display:flex;gap:8px">
+        <button class="btn btn-ghost" onclick="openModal('inv_salida')">− Salida</button>
+        <button class="btn btn-primary" onclick="openModal('inv_entrada')">+ Entrada</button>
+      </div>
+    </div>
+
+    <div class="stat-grid">
+      ${statCard('Valor Stock Actual', fmtN(valorStock), '#22d3ee', Math.round(unidades)+' unidades')}
+      ${statCard('Total Entradas', fmtN(totalEntradas), '#10b981')}
+      ${statCard('Total Salidas', fmtN(totalSalidas), '#f59e0b')}
+      ${statCard('IVA Crédito (compras)', fmtN(ivaEntradas), '#a78bfa', 'Deducible en declaración')}
+    </div>
+
+    <!-- Stock por producto -->
+    ${Object.keys(stock).length ? `
+    <div class="card" style="margin-bottom:16px">
+      <div class="card-head">Stock por Producto</div>
+      <table>
+        <thead><tr><th>Producto</th><th>Stock (unid.)</th><th>Valor Total</th><th>Costo Promedio/u.</th><th>Estado</th></tr></thead>
+        <tbody>
+          ${Object.entries(stock).map(([prod,p])=>`<tr>
+            <td style="font-weight:500;color:var(--sub)">${esc(prod)}</td>
+            <td class="mn" style="color:${p.cant>5?'#059669':p.cant>0?'#d97706':'#dc2626'};font-weight:600">${Math.round(p.cant)}</td>
+            <td class="mn" style="color:var(--cyan)">${fmtN(p.valor)}</td>
+            <td class="mn" style="color:var(--muted)">${p.cant>0?fmtN(p.valor/p.cant):'—'}</td>
+            <td><span class="badge ${p.cant>5?'b-green':p.cant>0?'b-amber':'b-red'}">${p.cant>5?'OK':p.cant>0?'Bajo':'Agotado'}</span></td>
+          </tr>`).join('')}
+        </tbody>
+      </table>
+    </div>` : ''}
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+      <!-- Entradas -->
+      <div class="card">
+        <div class="card-head" style="color:#059669">Entradas de Inventario</div>
+        <table>
+          <thead><tr><th>Fecha</th><th>Producto</th><th>Cant.</th><th>Costo U.</th><th>Total</th><th>IVA</th><th>Proveedor</th><th></th></tr></thead>
+          <tbody>
+            ${S.inv_entradas.length === 0 ? `<tr><td colspan="8" style="text-align:center;color:var(--muted);padding:20px">Sin entradas registradas</td></tr>` :
+            S.inv_entradas.map(e=>`<tr>
+              <td class="mn" style="font-size:11px;color:var(--muted)">${fmtD(e.fecha)}</td>
+              <td style="font-weight:500">${esc(e.producto)}</td>
+              <td class="mn" style="color:#059669">${e.cantidad}</td>
+              <td class="mn" style="color:var(--sub)">${fmtN(toCLP(+e.costoUnit,e.moneda))}</td>
+              <td class="mn" style="color:var(--cyan)">${fmtN(toCLP(+e.costoUnit,e.moneda)*+e.cantidad)}</td>
+              <td class="mn" style="color:var(--muted)">${e.iva}%</td>
+              <td style="font-size:12px;color:var(--muted)">${esc(e.proveedor||'—')}</td>
+              <td><button class="btn btn-del" onclick="delItem('inv_entradas',${e.id})">✕</button></td>
+            </tr>`).join('')}
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Salidas -->
+      <div class="card">
+        <div class="card-head" style="color:#d97706">Salidas de Inventario</div>
+        <table>
+          <thead><tr><th>Fecha</th><th>Producto</th><th>Cant.</th><th>Costo U.</th><th>Total</th><th>Motivo</th><th></th></tr></thead>
+          <tbody>
+            ${S.inv_salidas.length === 0 ? `<tr><td colspan="7" style="text-align:center;color:var(--muted);padding:20px">Sin salidas registradas</td></tr>` :
+            S.inv_salidas.map(s=>`<tr>
+              <td class="mn" style="font-size:11px;color:var(--muted)">${fmtD(s.fecha)}</td>
+              <td style="font-weight:500">${esc(s.producto)}</td>
+              <td class="mn" style="color:#d97706">${s.cantidad}</td>
+              <td class="mn" style="color:var(--sub)">${fmtN(toCLP(+s.costoUnit,s.moneda||'CLP'))}</td>
+              <td class="mn" style="color:#d97706">${fmtN(toCLP(+s.costoUnit,s.moneda||'CLP')*+s.cantidad)}</td>
+              <td style="font-size:12px;color:var(--muted)">${esc(s.motivo||'—')}</td>
+              <td><button class="btn btn-del" onclick="delItem('inv_salidas',${s.id})">✕</button></td>
+            </tr>`).join('')}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>`;
+}
+
+// ─── PPE / ACTIVOS FIJOS ──────────────────────────────────────────────────────
+function calcDep(asset) {
+  const hoy  = new Date();
+  const adq  = new Date((asset.fecha_adq||'2024-01-01')+'T12:00:00');
+  const meses= Math.max(0,(hoy.getFullYear()-adq.getFullYear())*12+(hoy.getMonth()-adq.getMonth()));
+  const base = toCLP(+asset.valor_adq||0, asset.moneda||'CLP');
+  const resid= +asset.valor_residual||0;
+  const vida = Math.max(1, +asset.vida_util||5);
+  const depAnual  = (base - resid) / vida;
+  const depMens   = depAnual / 12;
+  const depAcum   = Math.min(depMens * meses, base - resid);
+  const valorLibro= Math.max(resid, base - depAcum);
+  return {base, resid, depAnual, depMens, depAcum, valorLibro, meses};
+}
+
+function pagePPE() {
+  const totBruto  = S.ppe.reduce((s,a)=>s+toCLP(+a.valor_adq,a.moneda||'CLP'),0);
+  const totDepAcum= S.ppe.reduce((s,a)=>s+calcDep(a).depAcum,0);
+  const totNeto   = S.ppe.reduce((s,a)=>s+calcDep(a).valorLibro,0);
+  const depMens   = S.ppe.reduce((s,a)=>s+calcDep(a).depMens,0);
+
+  return `<div class="page">
+    <div class="page-header">
+      <div><h2 class="page-title">PPE — Propiedad, Planta y Equipo</h2>
+           <p class="page-sub">Activos fijos con depreciación automática</p></div>
+      <button class="btn btn-primary" onclick="openModal('ppe_activo')">+ Nuevo Activo</button>
+    </div>
+
+    <div class="stat-grid">
+      ${statCard('Valor Bruto Total', fmtN(totBruto), '#22d3ee')}
+      ${statCard('Deprec. Acumulada', fmtN(totDepAcum), '#d97706')}
+      ${statCard('Valor Libro (neto)', fmtN(totNeto), '#059669')}
+      ${statCard('Deprec. Mensual', fmtN(depMens), '#a78bfa', 'Gasto del mes')}
+    </div>
+
+    <div class="card" style="overflow:hidden">
+      <table>
+        <thead><tr>
+          <th>Activo</th><th>Fecha Adq.</th><th>Valor Adq.</th>
+          <th>Vida Útil</th><th>Val. Residual</th>
+          <th>Deprec. Anual</th><th>Deprec. Mensual</th>
+          <th>Deprec. Acum.</th><th>Valor Libro</th><th>Estado</th><th></th>
+        </tr></thead>
+        <tbody>
+          ${S.ppe.length === 0 ? `<tr><td colspan="11" style="text-align:center;color:var(--muted);padding:24px">Sin activos registrados</td></tr>` :
+          S.ppe.map(a=>{
+            const d = calcDep(a);
+            const pct = d.base > 0 ? ((d.depAcum / (d.base - d.resid)) * 100).toFixed(0) : 0;
+            const estado = +pct >= 100 ? 'Totalmente dep.' : +pct >= 75 ? 'Casi dep.' : 'En uso';
+            const cls    = +pct >= 100 ? 'b-red' : +pct >= 75 ? 'b-amber' : 'b-green';
+            return `<tr>
+              <td style="font-weight:600;color:var(--sub)">${esc(a.nombre)}</td>
+              <td class="mn" style="font-size:11px;color:var(--muted)">${fmtD(a.fecha_adq)}</td>
+              <td class="mn" style="color:var(--cyan)">${fmtN(d.base)}</td>
+              <td class="mn" style="color:var(--muted);text-align:center">${a.vida_util} años</td>
+              <td class="mn" style="color:var(--muted)">${fmtN(d.resid)}</td>
+              <td class="mn" style="color:#d97706">${fmtN(d.depAnual)}</td>
+              <td class="mn" style="color:#d97706">${fmtN(d.depMens)}</td>
+              <td>
+                <span class="mn" style="color:#d97706">${fmtN(d.depAcum)}</span>
+                <div style="background:#e8f7fb;border-radius:4px;height:4px;margin-top:3px;overflow:hidden">
+                  <div style="background:#d97706;height:100%;width:${Math.min(100,+pct)}%;border-radius:4px"></div>
+                </div>
+              </td>
+              <td class="mn" style="color:#059669;font-weight:700">${fmtN(d.valorLibro)}</td>
+              <td><span class="badge ${cls}">${estado}</span></td>
+              <td><button class="btn btn-del" onclick="delItem('ppe',${a.id})">✕</button></td>
+            </tr>`;
+          }).join('')}
+        </tbody>
+        ${S.ppe.length > 0 ? `<tfoot><tr>
+          <td colspan="2" style="color:var(--muted);font-size:12px">TOTALES</td>
+          <td class="mn" style="color:var(--cyan)">${fmtN(totBruto)}</td>
+          <td colspan="2"></td>
+          <td class="mn" style="color:#d97706">${fmtN(S.ppe.reduce((s,a)=>s+calcDep(a).depAnual,0))}</td>
+          <td class="mn" style="color:#d97706">${fmtN(depMens)}</td>
+          <td class="mn" style="color:#d97706">${fmtN(totDepAcum)}</td>
+          <td class="mn" style="color:#059669;font-weight:700">${fmtN(totNeto)}</td>
+          <td colspan="2"></td>
+        </tr></tfoot>` : ''}
+      </table>
+    </div>
+
+    ${S.ppe.length > 0 ? `
+    <div class="card" style="padding:16px;border-left:3px solid #d97706">
+      <p style="font-size:13px;font-weight:600;color:#d97706;margin-bottom:8px">Resumen Depreciación del Período</p>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px">
+        ${S.ppe.map(a=>{
+          const d = calcDep(a);
+          return `<div style="background:#fff8ec;border-radius:8px;padding:12px;border:1px solid rgba(217,119,6,.2)">
+            <p style="font-size:12px;font-weight:600;color:var(--sub);margin-bottom:4px">${esc(a.nombre)}</p>
+            <p style="font-size:11px;color:var(--muted)">Deprec. mensual: <span class="mn" style="color:#d97706">${fmtN(d.depMens)}</span></p>
+            <p style="font-size:11px;color:var(--muted)">Valor libro: <span class="mn" style="color:#059669">${fmtN(d.valorLibro)}</span></p>
+            <p style="font-size:11px;color:var(--muted)">Meses transcurridos: ${d.meses}</p>
+          </div>`;
+        }).join('')}
+      </div>
+    </div>` : ''}
+  </div>`;
+}
+
+// ─── router & render ──────────────────────────────────────────────────────────
+const PAGES = {
+  dashboard: {label:'Dashboard', icon:'▦', fn:pageDashboard},
+  ingresos:  {label:'Ingresos', icon:'↑', fn:pageIngresos},
+  gastos:    {label:'Costos y Gastos', icon:'↓', fn:pageGastos},
+  nomina:    {label:'Nómina', icon:'⊛', fn:pageNomina},
+  sueldos:   {label:'Sueldos por Pagar', icon:'▣', fn:pageSueldos},
+  comisiones:{label:'Comisiones y Bonos', icon:'★', fn:pageComisiones},
+  iva:       {label:'IVA', icon:'%', fn:pageIVA},
+  inventario:{label:'Inventario', icon:'⊞', fn:pageInventario},
+  ppe:       {label:'PPE / Activos Fijos', icon:'⌂', fn:pagePPE},
+  cxc:       {label:'Cuentas por Cobrar', icon:'◎', fn:pageGenCxC},
+  cxp:       {label:'Cuentas por Pagar', icon:'◷', fn:pageGenCxP},
+  reportes:  {label:'Reportes P&L', icon:'↗', fn:pageReportes},
+  esf:       {label:'ESF Balance General', icon:'≡', fn:pageESF},
+};
+
+function goTo(page) {
+  currentPage = page;
+  render();
+}
+
+function render() {
+  // nav
+  const nav = $('nav');
+  nav.innerHTML = Object.entries(PAGES).map(([id,p])=>
+    `<button class="nav-btn${currentPage===id?' active':''}" onclick="goTo('${id}')">
+      <span class="nav-icon">${p.icon}</span><span>${p.label}</span>
+    </button>`
+  ).join('');
+
+  // page
+  const main = $('main');
+  try {
+    main.innerHTML = PAGES[currentPage].fn();
+  } catch(e) {
+    main.innerHTML = `<div style="padding:40px;color:#ef4444;font-family:monospace">
+      <h3 style="color:#fbbf24;margin-bottom:10px">Error en módulo "${currentPage}"</h3>
+      <pre style="white-space:pre-wrap;font-size:12px">${esc(e.message)}</pre>
+    </div>`;
+  }
+}
+
+// ─── init ─────────────────────────────────────────────────────────────────────
+(function init() {
+  renderTopbar();
+  if (S.cuenta) {
+    // Archivo guardado con cuenta → pedir contraseña
+    showLoginModal();
+  } else {
+    // Archivo limpio → mostrar opción de crear cuenta, luego la app
+    isLoggedIn = true;
+    render();
+    showAccountModal();
+  }
+})();
+</script>
+</body>
+</html>
